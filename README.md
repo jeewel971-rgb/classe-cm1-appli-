@@ -56,7 +56,7 @@ Personne ne se tire soi-même, et **chaque élève est tiré exactement une fois
 | Jeu. 10 déc. | 🍎 Une surprise pour la maîtresse | le jour même |
 | Ven. 11 déc. | 😂 La blague de Noël | lundi 14 |
 | Lun. 14 déc. | 💐 Merci les grands ! (cartes pour les adultes de l'école) | le jour même |
-| Mar. 15 déc. | 🤫 Le défi des anniversaires (se ranger sans parler) | le jour même |
+| Mar. 15 déc. | 🤝 Personne tout seul ! (jouer avec quelqu'un de nouveau à la récré) | le jour même |
 | Jeu. 17 déc. | 🎉 Sur notre 31 ! (tenue de fête) | vendredi 18 |
 | Ven. 18 déc. ⭐ | 💫 La chaîne des compliments | le jour même |
 

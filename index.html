@@ -669,8 +669,8 @@ var DEFIS = [
     texte: "Pour {prochain}, prépare une blague ou une devinette de Noël à raconter à la classe. Une seule règle : une blague gentille, qui fait rire tout le monde et ne se moque de personne !" },
   { date: "2026-12-14", emoji: "💐", titre: "Merci les grands !", type: "jour",
     texte: "Les adultes de l'école nous aident tous les jours : à la cantine, à la garderie, au ménage, à la direction… Par petits groupes, fabriquez-leur une carte de remerciement et allez la leur offrir avec un grand sourire." },
-  { date: "2026-12-15", emoji: "🤫", titre: "Le défi des anniversaires", type: "jour",
-    texte: "Défi d'équipe ! Toute la classe doit se ranger en une seule ligne, du 1er janvier au 31 décembre, selon la date d'anniversaire de chacun… SANS PARLER ! Gestes et mimes autorisés. Ensuite, on vérifie ensemble : avez-vous réussi ?" },
+  { date: "2026-12-15", emoji: "🤝", titre: "Personne tout seul !", type: "jour",
+    texte: "À la récréation, joue avec un camarade avec qui tu ne joues jamais d'habitude, et propose à ceux qui sont seuls de vous rejoindre. Aujourd'hui, personne ne reste tout seul dans la cour !" },
   { date: "2026-12-17", emoji: "🎉", titre: "Sur notre 31 !", type: "demain",
     rappel: "tout le monde est en tenue de fête !",
     texte: "{Prochain}, c'est le dernier jour de classe avant les vacances : viens avec ta plus belle tenue de fête ! Paillettes, nœud papillon, jolie robe, chemise, couleurs qui brillent… On termine l'année en beauté !" },
@@ -808,6 +808,11 @@ function peutOuvrir(i) { return etat.maitresse || DEFIS[i].date <= aujourdhui; }
    ===================================================================== */
 var sons = (function () {
   var ctx = null, maitre = null, bruit = null;
+  var FREQ = 44100, echantillons = null, bufferJingle = null, audioJingle = null, htmlPossible = true;
+
+  /* Sur iPhone / iPad : jouer le son même quand le bouton « silencieux » est activé. */
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* ancien navigateur */ }
+
   function pret() {
     if (!etat.son) return null;
     try {
@@ -820,9 +825,97 @@ var sons = (function () {
         var comp = ctx.createDynamicsCompressor();
         maitre.connect(comp); comp.connect(ctx.destination);
       }
-      if (ctx.state === "suspended") ctx.resume();
+      /* « suspended » ou « interrupted » (iPhone) : on relance le son. */
+      if (ctx.state !== "running") { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); }
       return ctx;
     } catch (e) { return null; }
+  }
+  function quandPret(action) {
+    var c = pret();
+    if (!c) return;
+    if (c.state === "running") { action(); return; }
+    var r = c.resume();
+    if (r && r.then) r.then(action, function () {}); else action();
+  }
+
+  /* Le jingle est calculé une seule fois, puis lu comme un vrai fichier audio :
+     c'est beaucoup plus fiable que de le synthétiser à chaque clic. */
+  function rendreJingle() {
+    var q = 0.2, t0 = 0.03, total = t0 + 16 * q + 1.8;
+    var n = Math.ceil(total * FREQ), s = new Float32Array(n);
+    function cloche(t, f, d, vol) {
+      [[1, 1, 1], [2, .45, .55], [3, .22, .35], [4.16, .12, .22], [5.43, .06, .15]].forEach(function (p) {
+        var dd = d * p[2], i0 = Math.floor(t * FREQ), len = Math.min(n - i0, Math.floor(dd * FREQ));
+        var w = 2 * Math.PI * f * p[0] / FREQ, a = vol * p[1], k = 6.9 / (dd * FREQ), att = 0.005 * FREQ;
+        for (var i = 0; i < len; i++) s[i0 + i] += a * (i < att ? i / att : 1) * Math.exp(-i * k) * Math.sin(w * i);
+      });
+    }
+    function grelot(t, vol) {
+      var w0 = 2 * Math.PI * 7800 / FREQ, alpha = Math.sin(w0) / 1.8, cw = Math.cos(w0);
+      var a0 = 1 + alpha, a1 = -2 * cw, a2 = 1 - alpha;
+      var x1 = 0, x2 = 0, y1 = 0, y2 = 0, i0 = Math.floor(t * FREQ);
+      var len = Math.min(n - i0, Math.floor(0.14 * FREQ)), k = 6.9 / (0.12 * FREQ), att = 0.01 * FREQ;
+      for (var i = 0; i < len; i++) {
+        var x = Math.random() * 2 - 1;
+        var y = (alpha * x - alpha * x2 - a1 * y1 - a2 * y2) / a0;
+        x2 = x1; x1 = x; y2 = y1; y1 = y;
+        s[i0 + i] += vol * (i < att ? i / att : 1) * Math.exp(-i * k) * y;
+      }
+    }
+    function basse(t, f, d, vol) {
+      var i0 = Math.floor(t * FREQ), len = Math.min(n - i0, Math.floor(d * FREQ)), k = 6.9 / (d * FREQ), att = 0.008 * FREQ;
+      for (var i = 0; i < len; i++) {
+        var p = f * i / FREQ, tri = 4 * Math.abs(p - Math.floor(p + 0.5)) - 1;
+        s[i0 + i] += vol * (i < att ? i / att : 1) * Math.exp(-i * k) * tri;
+      }
+    }
+    var t = t0;
+    MELODIE.forEach(function (note) { cloche(t, note[0], Math.max(0.5, note[1] * q * 2.2), 0.3); t += note[1] * q; });
+    for (var g = 0, tg = t0; tg < t - q; g++, tg += q / 2) grelot(tg, g % 2 ? 0.1 : 0.2);
+    for (var m = 0; m < 4; m++) {
+      basse(t0 + m * 4 * q, 130.81, 0.45, 0.22);
+      basse(t0 + (m * 4 + 2) * q, m === 3 ? 130.81 : 98, 0.45, 0.18);
+    }
+    var max = 0;
+    for (var i = 0; i < n; i++) if (Math.abs(s[i]) > max) max = Math.abs(s[i]);
+    if (max) for (var j = 0; j < n; j++) s[j] *= 0.9 / max;
+    return s;
+  }
+  function versWav(s) {
+    var tampon = new ArrayBuffer(44 + s.length * 2), v = new DataView(tampon);
+    function texte(o, str) { for (var i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); }
+    texte(0, "RIFF"); v.setUint32(4, 36 + s.length * 2, true); texte(8, "WAVE");
+    texte(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, FREQ, true); v.setUint32(28, FREQ * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    texte(36, "data"); v.setUint32(40, s.length * 2, true);
+    for (var i = 0; i < s.length; i++) {
+      var x = Math.max(-1, Math.min(1, s[i]));
+      v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true);
+    }
+    return new Blob([tampon], { type: "audio/wav" });
+  }
+  function preparer() {
+    if (echantillons) return;
+    echantillons = rendreJingle();
+    try {
+      audioJingle = new Audio();
+      audioJingle.preload = "auto";
+      audioJingle.addEventListener("error", function () { htmlPossible = false; });
+      audioJingle.src = URL.createObjectURL(versWav(echantillons));
+      audioJingle.load();
+    } catch (e) { htmlPossible = false; }
+  }
+  function jingleWebAudio() {
+    quandPret(function () {
+      if (!bufferJingle) {
+        bufferJingle = ctx.createBuffer(1, echantillons.length, FREQ);
+        bufferJingle.getChannelData(0).set(echantillons);
+      }
+      var src = ctx.createBufferSource();
+      src.buffer = bufferJingle;
+      src.connect(ctx.destination);
+      src.start(ctx.currentTime + 0.02);
+    });
   }
   function enveloppe(g, t, volume, duree) {
     g.gain.setValueAtTime(0.0001, t);
@@ -861,39 +954,51 @@ var sons = (function () {
   var E = 659.25, G = 783.99, C = 523.25, D = 587.33;
   var MELODIE = [[E, 1], [E, 1], [E, 2], [E, 1], [E, 1], [E, 2], [E, 1], [G, 1], [C, 1.5], [D, .5], [E, 4]];
   return {
+    preparer: preparer,
     debloquer: function () { pret(); },
     jingle: function () {
-      if (!pret()) return;
-      var q = 0.2, t0 = ctx.currentTime + 0.06, t = t0;
-      MELODIE.forEach(function (n) { cloche(t, n[0], Math.max(0.5, n[1] * q * 2.2), 0.3); t += n[1] * q; });
-      for (var k = 0, tt = t0; tt < t - q; k++, tt += q / 2) grelot(tt, k % 2 ? 0.05 : 0.11);
-      for (var m = 0; m < 4; m++) {
-        note(t0 + m * 4 * q, 130.81, 0.45, 0.22);
-        note(t0 + (m * 4 + 2) * q, m === 3 ? 130.81 : 98, 0.45, 0.18);
+      if (!etat.son) return;
+      preparer();
+      if (htmlPossible && audioJingle && !audioJingle.error) {
+        try {
+          audioJingle.pause();
+          audioJingle.currentTime = 0;
+          var lecture = audioJingle.play();
+          if (lecture && lecture.catch) {
+            lecture.catch(function (err) {
+              /* AbortError = un nouveau clic a relancé le jingle : rien à faire. */
+              if (!err || err.name !== "AbortError") { htmlPossible = false; jingleWebAudio(); }
+            });
+          }
+          return;
+        } catch (e) { htmlPossible = false; }
       }
+      jingleWebAudio();
     },
     clochette: function () {
-      if (!pret()) return;
-      var t = ctx.currentTime + 0.02;
-      cloche(t, 1318.5, 1.1, 0.16); cloche(t + 0.09, 1568, 1.3, 0.13);
+      quandPret(function () {
+        var t = ctx.currentTime + 0.02;
+        cloche(t, 1318.5, 1.1, 0.2); cloche(t + 0.09, 1568, 1.3, 0.16);
+      });
     },
     bonk: function () {
-      if (!pret()) return;
-      var t = ctx.currentTime + 0.02;
-      var o = note(t, 330, 0.22, 0.25, "triangle");
-      o.frequency.exponentialRampToValueAtTime(180, t + 0.2);
-      note(t + 0.2, 160, 0.3, 0.22, "triangle");
+      quandPret(function () {
+        var t = ctx.currentTime + 0.02;
+        var o = note(t, 330, 0.22, 0.25, "triangle");
+        o.frequency.exponentialRampToValueAtTime(180, t + 0.2);
+        note(t + 0.2, 160, 0.3, 0.22, "triangle");
+      });
     },
     tic: function () {
-      if (!pret()) return;
-      note(ctx.currentTime + 0.005, 1900, 0.04, 0.05, "square");
+      quandPret(function () { note(ctx.currentTime + 0.005, 1900, 0.04, 0.05, "square"); });
     },
     tada: function () {
-      if (!pret()) return;
-      var t = ctx.currentTime + 0.03;
-      [523.25, 659.25, 783.99, 1046.5].forEach(function (f, k) { cloche(t + k * 0.08, f, 1.2, 0.22); });
-      [523.25, 659.25, 783.99].forEach(function (f) { cloche(t + 0.4, f, 1.6, 0.16); });
-      for (var k = 0; k < 6; k++) grelot(t + 0.4 + k * 0.08, 0.06);
+      quandPret(function () {
+        var t = ctx.currentTime + 0.03;
+        [523.25, 659.25, 783.99, 1046.5].forEach(function (f, k) { cloche(t + k * 0.08, f, 1.2, 0.22); });
+        [523.25, 659.25, 783.99].forEach(function (f) { cloche(t + 0.4, f, 1.6, 0.16); });
+        for (var k = 0; k < 6; k++) grelot(t + 0.4 + k * 0.08, 0.06);
+      });
     }
   };
 })();
@@ -1525,7 +1630,10 @@ if (location.hash === "#code-oublie") {
   ecrire("code", CODE_DEFAUT);
   setTimeout(function () { toast("Le code de l'espace maîtresse est revenu à " + CODE_DEFAUT + "."); }, 400);
 }
-document.addEventListener("pointerdown", function () { sons.debloquer(); }, { once: true });
+["pointerup", "touchend", "keydown"].forEach(function (type) {
+  document.addEventListener(type, function () { sons.debloquer(); }, { passive: true });
+});
+setTimeout(function () { sons.preparer(); }, 300);
 
 construireSapin();
 majCases();
