@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendrier de l'Avent CM1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+/* Disposition : une scène de nuit plein écran ; le sapin de 12 cases au centre, posé sur la neige ; l'en-tête et les outils en haut. Un seul thème, volontairement nocturne. */
+:root {
+  --nuit: #0a1730;
+  --nuit-2: #1a3563;
+  --sapin: #1f7a4d;
+  --sapin-clair: #34a56b;
+  --sapin-fonce: #0e4a2e;
+  --sapin2: #1b7564;
+  --sapin2-clair: #2f9e86;
+  --sapin2-fonce: #0c4438;
+  --sapin3: #2c8040;
+  --sapin3-clair: #49ad5c;
+  --sapin3-fonce: #134a22;
+  --feuillage-haut: #1a5e3a;
+  --feuillage: #0d3f26;
+  --or: #f5c84c;
+  --or-clair: #ffe7a3;
+  --or-fonce: #c38f22;
+  --baie: #d33a3f;
+  --baie-fonce: #9e2431;
+  --neige: #f5f8fd;
+  --neige-ombre: #d5e1f0;
+  --papier: #fffaf0;
+  --blanc: #ffffff;
+  --encre: #1f2c3a;
+  --encre-douce: #55606e;
+  --menthe: #e2f4e8;
+  --ambre-pale: #fdecc8;
+  --ambre-fonce: #7a4a00;
+  --gris-puce: #9aa4b0;
+  --bois: #80502b;
+  --bois-fonce: #5a3418;
+  --voile: rgba(6, 13, 30, .76);
+  --verre: rgba(255, 255, 255, .1);
+  --verre-fort: rgba(255, 255, 255, .22);
+  --ombre: rgba(0, 0, 0, .35);
+  --titre: "Fredoka", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --texte: "Andika", "Century Gothic", "Trebuchet MS", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+html { background: var(--nuit); }
+body {
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, var(--nuit-2) 0%, var(--nuit) 62%);
+  background-color: var(--nuit);
+  color: var(--neige);
+  font-family: var(--texte);
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+button { font: inherit; }
+
+/* ---------- Décor ---------- */
+#ciel, #confettis {
+  position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+#ciel { z-index: 0; }
+#confettis { z-index: 80; }
+.sol {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 0;
+  width: 100%; height: clamp(70px, 15vh, 170px); pointer-events: none;
+}
+.sol .colline-1 { fill: var(--neige-ombre); }
+.sol .colline-2 { fill: var(--neige); }
+
+/* ---------- Mise en page ---------- */
+.app {
+  position: relative; z-index: 1; height: 100%;
+  display: flex; flex-direction: column;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: clamp(10px, 2vh, 24px) 0;
+}
+.entete {
+  flex: none; display: flex; flex-wrap: wrap; align-items: flex-start;
+  justify-content: space-between; gap: 10px 20px;
+}
+.entete-texte { flex: 1 1 280px; min-width: 0; }
+.surtitre {
+  margin: 0; color: var(--or);
+  font: 600 clamp(.75rem, .6rem + .5vw, 1rem)/1.2 var(--titre);
+  letter-spacing: .14em; text-transform: uppercase;
+}
+h1 {
+  margin: .12em 0 .1em; color: var(--neige);
+  font: 600 clamp(1.5rem, 1rem + 2.6vw, 3.2rem)/1.05 var(--titre);
+  text-wrap: balance; text-shadow: 0 3px 0 var(--ombre);
+}
+.compte { margin: 0; color: var(--neige-ombre); font-size: clamp(.95rem, .8rem + .5vw, 1.3rem); }
+.compte strong { color: var(--or-clair); font-family: var(--titre); }
+.outils { flex: none; display: flex; gap: 8px; margin-left: auto; }
+.outil {
+  width: clamp(44px, 4.2vw, 56px); aspect-ratio: 1; border-radius: 50%;
+  border: 1.5px solid var(--verre-fort); background: var(--verre); color: var(--neige);
+  font-size: clamp(1.15rem, 1.6vw, 1.55rem); display: grid; place-items: center;
+  cursor: pointer; transition: transform .15s, background .15s;
+}
+.outil:hover { background: var(--verre-fort); transform: translateY(-2px); }
+.outil:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+.outil[aria-pressed="true"] { background: var(--or); color: var(--encre); border-color: var(--or); }
+
+.bandeaux { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 10px; }
+.rappel {
+  margin: 0; max-width: 100%; text-align: center;
+  background: var(--baie); color: var(--neige);
+  border: 3px solid var(--or); border-radius: 999px;
+  padding: .45em 1.2em; box-shadow: 0 6px 16px var(--ombre);
+  font: 600 clamp(1rem, .8rem + 1vw, 1.6rem)/1.25 var(--titre);
+  animation: balance-doux 3s ease-in-out infinite;
+}
+.bandeau-maitresse {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px;
+  max-width: 100%; background: var(--or); color: var(--encre);
+  border-radius: 18px; padding: .45em .6em .45em 1.1em;
+  font: 600 clamp(.9rem, .8rem + .4vw, 1.1rem)/1.3 var(--titre);
+}
+.bandeau-maitresse .btn { font-size: .95rem; padding: .4em .9em; }
+
+.scene {
+  position: relative; flex: 1 1 auto; min-height: 0;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-block: clamp(10px, 2.5vh, 26px) clamp(14px, 4.5vh, 48px);
+  overflow: hidden;
+}
+
+/* ---------- Le sapin ---------- */
+.sapin {
+  --s: 100px; --g: calc(var(--s) * .14);
+  position: relative; isolation: isolate;
+  display: flex; flex-direction: column; align-items: center; gap: var(--g);
+}
+.feuillage { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--g); }
+.feuillage::before {
+  content: ""; position: absolute; z-index: -1;
+  left: calc(var(--s) * -.85); right: calc(var(--s) * -.85);
+  top: calc(var(--s) * -.7); bottom: calc(var(--s) * -.2);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, var(--feuillage-haut), var(--feuillage) 75%);
+}
+.rang { display: flex; justify-content: center; gap: var(--g); }
+.rang--etoile { position: relative; z-index: 2; margin-bottom: calc(var(--s) * -.24); }
+
+.case {
+  position: relative; isolation: isolate;
+  width: var(--s); height: var(--s);
+  padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
+  perspective: calc(var(--s) * 7);
+  border-radius: calc(var(--s) * .16);
+  transition: transform .2s;
+}
+.case:hover { transform: translateY(-4px); }
+.case:focus-visible { outline: 3px solid var(--or); outline-offset: 5px; }
+.case-inner {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transition: transform .95s cubic-bezier(.34, 1.45, .5, 1);
+}
+.case.ouverte .case-inner { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: calc(var(--s) * .16);
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  overflow: hidden;
+}
+.face--avant { color: var(--neige); box-shadow: 0 calc(var(--s) * .07) calc(var(--s) * .14) var(--ombre); }
+.face--arriere {
+  transform: rotateY(180deg);
+  background: var(--papier); color: var(--encre);
+  box-shadow: inset 0 0 0 calc(var(--s) * .035) var(--baie), 0 calc(var(--s) * .07) calc(var(--s) * .14) var(--ombre);
+  padding: calc(var(--s) * .08); gap: calc(var(--s) * .04); text-align: center;
+}
+.case--vert .face--avant {
+  background: linear-gradient(155deg, var(--sapin-clair), var(--sapin) 55%, var(--sapin-fonce));
+  box-shadow: inset 0 0 0 calc(var(--s) * .03) rgba(245, 200, 76, .8), inset 0 calc(var(--s) * -.06) 0 rgba(0, 0, 0, .18), 0 calc(var(--s) * .07) calc(var(--s) * .14) var(--ombre);
+}
+.case--vert.v2 .face--avant { background: linear-gradient(155deg, var(--sapin2-clair), var(--sapin2) 55%, var(--sapin2-fonce)); }
+.case--vert.v3 .face--avant { background: linear-gradient(155deg, var(--sapin3-clair), var(--sapin3) 55%, var(--sapin3-fonce)); }
+.case--vert::before {
+  content: ""; position: absolute; z-index: 3; pointer-events: none;
+  left: 7%; right: 7%; top: calc(var(--s) * -.055); height: calc(var(--s) * .13);
+  border-radius: 999px 999px 45% 45%;
+  background: var(--neige); box-shadow: 0 2px 0 rgba(0, 0, 0, .12);
+  transition: opacity .45s, transform .6s;
+}
+.case--vert.ouverte::before { opacity: 0; transform: translateY(calc(var(--s) * .6)) scale(.5); }
+
+.c-jour, .c-mois {
+  font: 600 calc(var(--s) * .14)/1 var(--titre);
+  text-transform: uppercase; letter-spacing: .06em; opacity: .92;
+}
+.c-num { font: 700 calc(var(--s) * .46)/1 var(--titre); margin: calc(var(--s) * .02) 0; }
+.c-num small { font-size: .42em; vertical-align: super; }
+.c-emoji { font-size: calc(var(--s) * .38); line-height: 1; }
+.c-titre {
+  font: 600 calc(var(--s) * .105)/1.12 var(--titre);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* Étoile (dernier jour) */
+.case--etoile { width: calc(var(--s) * 1.4); height: calc(var(--s) * 1.4); border-radius: 0; }
+.case--etoile .face {
+  border-radius: 0; padding-top: 9%;
+  clip-path: polygon(50% 1%, 61.5% 35%, 98% 35.5%, 68.5% 57.5%, 79.5% 92%, 50% 71%, 20.5% 92%, 31.5% 57.5%, 2% 35.5%, 38.5% 35%);
+}
+.case--etoile .face--avant {
+  background: radial-gradient(circle at 50% 52%, var(--or-clair), var(--or) 42%, var(--or-fonce));
+  color: var(--encre); box-shadow: none;
+}
+.case--etoile .face--arriere { background: radial-gradient(circle at 50% 52%, var(--papier), var(--or-clair) 60%, var(--or)); box-shadow: none; }
+.case--etoile .c-jour, .case--etoile .c-mois { font-size: calc(var(--s) * .115); }
+.case--etoile .c-num { font-size: calc(var(--s) * .36); margin: 0; }
+.case--etoile .c-emoji { font-size: calc(var(--s) * .4); }
+.case--etoile .c-titre { display: none; }
+.case--etoile::after {
+  content: ""; position: absolute; z-index: -1; inset: -32%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 224, 130, .5), rgba(255, 224, 130, 0) 62%);
+  animation: halo 3.2s ease-in-out infinite alternate;
+}
+
+/* Tronc */
+.case--tronc { width: calc(var(--s) * 1.05); height: calc(var(--s) * .95); border-radius: calc(var(--s) * .1); }
+.case--tronc .face { border-radius: calc(var(--s) * .1); }
+.case--tronc .face--avant {
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 calc(var(--s) * .09), rgba(0, 0, 0, .13) calc(var(--s) * .09) calc(var(--s) * .11)),
+    linear-gradient(180deg, var(--bois), var(--bois-fonce));
+}
+
+.case.tremble { animation: tremble .5s ease; }
+.case.ouverture { z-index: 5; animation: souleve 1.1s ease; }
+
+@keyframes tremble {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-7deg); }
+  40% { transform: rotate(6deg); }
+  60% { transform: rotate(-4deg); }
+  80% { transform: rotate(3deg); }
+}
+@keyframes souleve {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.22) translateY(-4%); }
+  100% { transform: scale(1); }
+}
+@keyframes halo { from { opacity: .55; transform: scale(.92); } to { opacity: 1; transform: scale(1.08); } }
+@keyframes balance-doux { 0%, 100% { transform: rotate(-.6deg); } 50% { transform: rotate(.6deg); } }
+@keyframes balance { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg) scale(1.06); } }
+@keyframes apparait { from { opacity: 0; transform: scale(.7) translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes secoue { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+
+/* ---------- Message éphémère ---------- */
+.toast {
+  position: fixed; z-index: 90; left: 50%;
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  transform: translate(-50%, -160%);
+  width: max-content; max-width: min(92vw, 680px);
+  background: var(--papier); color: var(--encre);
+  border: 3px solid var(--baie); border-radius: 999px;
+  padding: .65em 1.3em; text-align: center;
+  font: 600 clamp(1rem, .85rem + .7vw, 1.5rem)/1.25 var(--titre);
+  box-shadow: 0 10px 30px var(--ombre);
+  transition: transform .4s cubic-bezier(.3, 1.4, .5, 1);
+  pointer-events: none;
+}
+.toast.visible { transform: translate(-50%, 0); }
+
+/* ---------- Fenêtres ---------- */
+.voile {
+  position: fixed; inset: 0; z-index: 70;
+  display: flex; align-items: flex-start; justify-content: center; overflow-y: auto;
+  background: var(--voile);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.fenetre {
+  position: relative; margin: auto; width: min(900px, 100%);
+  background: var(--papier); color: var(--encre);
+  border-radius: 28px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+  animation: apparait .45s cubic-bezier(.3, 1.4, .5, 1);
+  color-scheme: light;
+}
+.fenetre:focus { outline: none; }
+.fenetre::before {
+  content: ""; display: block; height: 12px;
+  background: repeating-linear-gradient(135deg, var(--baie) 0 16px, var(--blanc) 16px 32px);
+}
+.fenetre--petite { width: min(440px, 100%); }
+.fenetre--moyenne { width: min(640px, 100%); }
+.fenetre--reglages { width: min(720px, 100%); }
+.fenetre-corps { padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 16px; }
+.fenetre h2 {
+  margin: 0; padding-right: 44px; color: var(--baie-fonce);
+  font: 700 clamp(1.4rem, 1.1rem + 1.2vw, 2.2rem)/1.1 var(--titre); text-wrap: balance;
+}
+.fenetre h3 { margin: 0; font: 600 1.15rem/1.2 var(--titre); color: var(--encre); }
+.surtitre-fenetre {
+  margin: 0 0 -8px; color: var(--sapin);
+  font: 600 .85rem/1 var(--titre); letter-spacing: .14em; text-transform: uppercase;
+}
+.fermer-x {
+  position: absolute; z-index: 2; top: 22px; right: 16px;
+  width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--blanc); color: var(--encre);
+  font: 600 1.6rem/1 var(--titre); box-shadow: 0 2px 8px var(--ombre);
+}
+.fermer-x:focus-visible { outline: 3px solid var(--or-fonce); outline-offset: 2px; }
+.petit { margin: 0; font-size: .95rem; line-height: 1.4; color: var(--encre-douce); }
+.centre { text-align: center; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.actions--gauche { justify-content: flex-start; }
+
+.btn {
+  appearance: none; border: 2px solid transparent; border-radius: 999px; cursor: pointer;
+  padding: .65em 1.4em; background: var(--neige-ombre); color: var(--encre);
+  font: 600 clamp(1rem, .9rem + .4vw, 1.3rem)/1.1 var(--titre);
+  transition: transform .15s, filter .15s, background .15s;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.btn:focus-visible { outline: 3px solid var(--or-fonce); outline-offset: 3px; }
+.btn:disabled { opacity: .55; cursor: default; transform: none; }
+.btn--rouge { background: var(--baie); color: var(--neige); }
+.btn--or { background: var(--or); color: var(--encre); }
+.btn--discret { background: transparent; border-color: var(--neige-ombre); }
+.btn--petit { font-size: 1rem; padding: .5em 1.05em; }
+.btn.confirmer { background: var(--baie-fonce); color: var(--neige); }
+
+/* Carte du défi */
+.carte-defi { text-align: center; }
+.carte-defi .fermer-x { top: 26px; }
+.ruban {
+  margin: 0; padding: .95em 64px .85em; background: var(--baie); color: var(--neige);
+  font: 600 clamp(.95rem, .8rem + .6vw, 1.35rem)/1.2 var(--titre);
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.defi-corps {
+  padding: clamp(16px, 3vw, 40px) clamp(18px, 4vw, 56px) clamp(22px, 3vw, 40px);
+  display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 1.6vw, 20px);
+}
+.defi-emoji { font-size: clamp(3.4rem, 2rem + 5vw, 6.5rem); line-height: 1; animation: balance 2.6s ease-in-out infinite; }
+.carte-defi h2 { padding: 0; color: var(--baie-fonce); font-size: clamp(1.8rem, 1.1rem + 2.8vw, 3.4rem); }
+.badge {
+  display: inline-flex; align-items: center; gap: .4em; margin: 0;
+  padding: .45em 1.05em; border-radius: 999px;
+  font: 600 clamp(.95rem, .8rem + .6vw, 1.35rem)/1.25 var(--titre);
+}
+.badge--jour { background: var(--menthe); color: var(--sapin-fonce); }
+.badge--demain { background: var(--ambre-pale); color: var(--ambre-fonce); }
+.defi-texte {
+  margin: 0; max-width: 42ch; color: var(--encre);
+  font-size: clamp(1.15rem, .95rem + 1.25vw, 2.1rem); line-height: 1.45; text-wrap: pretty;
+}
+.zone-maitresse {
+  width: 100%; margin-top: 4px; padding-top: 16px;
+  border-top: 2px dashed var(--neige-ombre);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.zone-titre {
+  margin: 0; color: var(--ambre-fonce);
+  font: 600 .85rem/1 var(--titre); letter-spacing: .12em; text-transform: uppercase;
+}
+
+/* Formulaires */
+.formulaire { text-align: left; align-items: stretch; }
+.champ { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.champ label, .champ-libelle { font: 600 1.05rem/1.2 var(--titre); color: var(--encre); }
+.ligne-champs { display: flex; flex-wrap: wrap; gap: 12px; }
+.ligne-champs .champ { flex: 1 1 220px; }
+.ligne-champs .champ--emoji { flex: 0 0 96px; }
+input, textarea, select {
+  width: 100%; font: inherit; font-size: 1.1rem; color: var(--encre);
+  background: var(--blanc); border: 2px solid var(--neige-ombre); border-radius: 12px;
+  padding: .6em .8em;
+}
+textarea { resize: vertical; line-height: 1.4; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--sapin); box-shadow: 0 0 0 3px var(--menthe); }
+.case-a-cocher { display: flex; align-items: center; gap: 10px; font: 500 1.05rem/1.3 var(--titre); cursor: pointer; }
+.case-a-cocher input { width: 22px; height: 22px; flex: none; accent-color: var(--sapin); }
+.info {
+  margin: 0; padding: .8em 1em; border-radius: 14px;
+  background: var(--ambre-pale); color: var(--ambre-fonce); line-height: 1.4;
+}
+.erreur { margin: 0; color: var(--baie-fonce); font: 600 1rem var(--titre); }
+.secoue { animation: secoue .35s ease 2; }
+#champCodeSaisi { font: 600 2rem/1 var(--titre); letter-spacing: .3em; text-align: center; }
+.zone-danger { border-top: 2px dashed var(--neige-ombre); padding-top: 22px; }
+
+/* Tirage au sort */
+.tirage-corps { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.consigne { margin: 0; text-align: center; font: 500 clamp(1.05rem, .9rem + .6vw, 1.45rem)/1.35 var(--titre); color: var(--encre); }
+.vide { margin: 0; padding: 1em; border-radius: 16px; background: var(--ambre-pale); color: var(--ambre-fonce); text-align: center; font: 500 1.15rem/1.4 var(--titre); }
+.puces { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.puce {
+  border-radius: 999px; padding: .45em .95em; cursor: pointer;
+  border: 2px solid var(--sapin); background: var(--menthe); color: var(--sapin-fonce);
+  font: 600 1.05rem/1.1 var(--titre); transition: transform .12s, background .12s;
+}
+.puce.absent { background: transparent; border-style: dashed; border-color: var(--gris-puce); color: var(--gris-puce); text-decoration: line-through; }
+.puce.eclat { background: var(--or); border-color: var(--or-fonce); color: var(--encre); transform: scale(1.12); }
+.puce:focus-visible { outline: 3px solid var(--or-fonce); outline-offset: 2px; }
+.grille-paires {
+  width: 100%; display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+}
+.ct { height: clamp(88px, 9vw, 112px); perspective: 600px; border: 0; background: none; padding: 0; cursor: pointer; }
+.ct:focus-visible { outline: 3px solid var(--or-fonce); outline-offset: 3px; border-radius: 16px; }
+.ct-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, 1.3, .5, 1); }
+.ct[aria-pressed="true"] .ct-inner { transform: rotateY(180deg); }
+.ct-face {
+  position: absolute; inset: 0; border-radius: 16px; padding: 8px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.ct-avant {
+  background: linear-gradient(155deg, var(--sapin-clair), var(--sapin));
+  color: var(--neige); box-shadow: inset 0 0 0 3px rgba(245, 200, 76, .75);
+  font: 600 clamp(1.15rem, .9rem + .8vw, 1.6rem)/1.1 var(--titre);
+}
+.ct-avant small { font: 500 .78rem/1.1 var(--texte); opacity: .85; }
+.ct-arriere { transform: rotateY(180deg); background: var(--blanc); border: 3px solid var(--baie); color: var(--encre); }
+.ct-arriere small { font-size: .85rem; line-height: 1.2; color: var(--encre-douce); }
+.ct-arriere strong { font: 700 clamp(1.2rem, 1rem + .9vw, 1.8rem)/1.1 var(--titre); color: var(--baie-fonce); }
+.slot {
+  width: 100%; min-height: 1.7em; display: grid; place-items: center; text-align: center;
+  padding: .3em .5em; border-radius: 24px;
+  background: var(--menthe); border: 4px dashed var(--sapin); color: var(--sapin-fonce);
+  font: 700 clamp(2.2rem, 1.4rem + 5vw, 5.2rem)/1.1 var(--titre); overflow-wrap: anywhere;
+}
+.slot.slot--info { font-size: clamp(1.1rem, 1rem + .6vw, 1.5rem); font-weight: 500; }
+.slot.gagnant { background: var(--or-clair); border: 4px solid var(--or-fonce); color: var(--baie-fonce); animation: pop .5s ease; }
+details.absents { width: 100%; border-radius: 14px; background: var(--menthe); padding: .6em .9em; }
+details.absents summary { cursor: pointer; font: 600 1.05rem/1.3 var(--titre); color: var(--sapin-fonce); }
+details.absents .puces { margin-top: 10px; }
+
+@media (max-width: 520px) {
+  .outil { width: 42px; }
+  .fermer-x { top: 18px; right: 10px; width: 40px; height: 40px; }
+  .ruban { padding-inline: 16px 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .15s !important; }
+}
+</style>
+</head>
+<body>
+<canvas id="ciel" aria-hidden="true"></canvas>
+<svg class="sol" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+  <path class="colline-1" d="M0 62 C 240 18 430 36 650 62 C 870 88 1090 26 1440 54 L1440 160 L0 160 Z"/>
+  <path class="colline-2" d="M0 102 C 300 62 520 90 760 98 C 1000 106 1200 72 1440 94 L1440 160 L0 160 Z"/>
+</svg>
+
+<div class="app">
+  <header class="entete">
+    <div class="entete-texte">
+      <p class="surtitre" id="aujourdhui"></p>
+      <h1 id="titre">Le calendrier de l'Avent des CM1</h1>
+      <p class="compte" id="compte"></p>
+    </div>
+    <nav class="outils" aria-label="Outils">
+      <button class="outil" type="button" id="btnTirageSimple" title="Tirer un prénom au sort" aria-label="Tirer un prénom au sort">🎲</button>
+      <button class="outil" type="button" id="btnSon" title="Couper le son" aria-label="Son activé" aria-pressed="false">🔊</button>
+      <button class="outil" type="button" id="btnEcran" title="Plein écran" aria-label="Plein écran">⛶</button>
+      <button class="outil" type="button" id="btnMaitresse" title="Espace maîtresse" aria-label="Espace maîtresse" aria-pressed="false">⚙️</button>
+    </nav>
+  </header>
+
+  <div class="bandeaux">
+    <p class="rappel" id="rappel" hidden></p>
+    <div class="bandeau-maitresse" id="bandeauMaitresse" hidden>
+      <span>🔓 Mode maîtresse : toutes les cases s'ouvrent, rien n'est enregistré.</span>
+      <button class="btn btn--petit" type="button" id="btnBandeauReglages">Réglages</button>
+      <button class="btn btn--petit btn--rouge" type="button" id="btnBandeauQuitter">Quitter</button>
+    </div>
+  </div>
+
+  <main class="scene" id="scene">
+    <div class="sapin" id="sapin" aria-label="Sapin du calendrier de l'Avent"></div>
+  </main>
+</div>
+
+<canvas id="confettis" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Défi du jour -->
+<div class="voile" id="modaleDefi" hidden data-fond>
+  <article class="fenetre carte-defi" role="dialog" aria-modal="true" aria-labelledby="defiTitre" tabindex="-1">
+    <button class="fermer-x" type="button" data-ferme aria-label="Fermer">×</button>
+    <p class="ruban" id="defiRuban"></p>
+    <div class="defi-corps" id="defiVue">
+      <div class="defi-emoji" id="defiEmoji" aria-hidden="true"></div>
+      <h2 id="defiTitre"></h2>
+      <p class="badge" id="defiBadge"></p>
+      <p class="defi-texte" id="defiTexte"></p>
+      <div class="actions">
+        <button class="btn btn--or" type="button" id="btnDefiTirage">🎲 Faire le tirage au sort</button>
+        <button class="btn btn--rouge" type="button" data-ferme>C'est parti !</button>
+      </div>
+      <div class="zone-maitresse" id="defiMaitresse" hidden>
+        <p class="zone-titre">Mode maîtresse</p>
+        <div class="actions">
+          <button class="btn btn--petit" type="button" id="btnModifier">✏️ Modifier ce défi</button>
+          <button class="btn btn--petit" type="button" id="btnRefermerCase">↩️ Refermer cette case</button>
+        </div>
+      </div>
+    </div>
+    <form class="defi-corps formulaire" id="defiEdition" hidden>
+      <div class="ligne-champs">
+        <div class="champ champ--emoji"><label for="editEmoji">Emoji</label><input id="editEmoji" maxlength="8" autocomplete="off"></div>
+        <div class="champ"><label for="editTitre">Titre</label><input id="editTitre" maxlength="60" required autocomplete="off"></div>
+      </div>
+      <div class="champ">
+        <label for="editTexte">Texte du défi</label>
+        <textarea id="editTexte" rows="5" required></textarea>
+        <p class="petit">Astuce : écrivez {prochain} pour afficher automatiquement « demain » ou le prochain jour de classe (« lundi », « jeudi »…).</p>
+      </div>
+      <div class="champ">
+        <label for="editType">Quand faut-il le faire ?</label>
+        <select id="editType">
+          <option value="jour">Le jour même</option>
+          <option value="demain">Le jour de classe suivant (à préparer)</option>
+        </select>
+      </div>
+      <div class="champ" id="champRappel">
+        <label for="editRappel">Rappel affiché le jour J</label>
+        <input id="editRappel" maxlength="90" autocomplete="off" placeholder="tout le monde porte deux chaussettes différentes !">
+        <p class="petit">S'affiche en haut de l'écran : « Rappel : aujourd'hui, … »</p>
+      </div>
+      <label class="case-a-cocher"><input type="checkbox" id="editTirage"> Ajouter un tirage au sort (un camarade pour chaque élève)</label>
+      <div class="actions">
+        <button class="btn btn--rouge" type="submit">Enregistrer</button>
+        <button class="btn" type="button" id="btnAnnulerEdition">Annuler</button>
+        <button class="btn btn--discret" type="button" id="btnRetablir">Rétablir le défi d'origine</button>
+      </div>
+    </form>
+  </article>
+</div>
+
+<!-- Tirage : un camarade pour chacun -->
+<div class="voile" id="modaleTirage" hidden data-fond>
+  <section class="fenetre" role="dialog" aria-modal="true" aria-labelledby="tirageTitre" tabindex="-1">
+    <button class="fermer-x" type="button" data-ferme aria-label="Fermer">×</button>
+    <div class="fenetre-corps">
+      <p class="surtitre-fenetre">Tirage au sort</p>
+      <h2 id="tirageTitre"></h2>
+      <div class="tirage-corps" id="tirageCorps"></div>
+    </div>
+  </section>
+</div>
+
+<!-- Tirage : un seul prénom -->
+<div class="voile" id="modaleSimple" hidden data-fond>
+  <section class="fenetre fenetre--moyenne" role="dialog" aria-modal="true" aria-labelledby="simpleTitre" tabindex="-1">
+    <button class="fermer-x" type="button" data-ferme aria-label="Fermer">×</button>
+    <div class="fenetre-corps">
+      <p class="surtitre-fenetre">Tirage au sort</p>
+      <h2 id="simpleTitre">À qui le tour ?</h2>
+      <div class="slot" id="slot" aria-live="polite">?</div>
+      <div class="actions" id="actionsSimple">
+        <button class="btn btn--rouge" type="button" id="btnTirerUn">🎲 Tirer un prénom</button>
+      </div>
+      <p class="petit centre" id="dejaSortis"></p>
+      <div class="actions" id="actionsRemettre">
+        <button class="btn btn--petit btn--discret" type="button" id="btnRemettre">Remettre tous les prénoms</button>
+      </div>
+      <details class="absents" id="detailsAbsents">
+        <summary id="resumeAbsents">Élèves absents aujourd'hui</summary>
+        <div class="puces" id="pucesSimple"></div>
+      </details>
+    </div>
+  </section>
+</div>
+
+<!-- Code de la maîtresse -->
+<div class="voile" id="modaleCode" hidden data-fond>
+  <section class="fenetre fenetre--petite" role="dialog" aria-modal="true" aria-labelledby="codeTitre" tabindex="-1">
+    <button class="fermer-x" type="button" data-ferme aria-label="Fermer">×</button>
+    <form class="fenetre-corps" id="formCode">
+      <h2 id="codeTitre">Espace maîtresse</h2>
+      <div class="champ">
+        <label for="champCodeSaisi">Code secret</label>
+        <input id="champCodeSaisi" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+      </div>
+      <p class="erreur" id="codeErreur" hidden>Ce n'est pas le bon code.</p>
+      <button class="btn btn--rouge" type="submit">Entrer</button>
+    </form>
+  </section>
+</div>
+
+<!-- Réglages -->
+<div class="voile" id="modaleReglages" hidden>
+  <section class="fenetre fenetre--reglages" role="dialog" aria-modal="true" aria-labelledby="reglagesTitre" tabindex="-1">
+    <button class="fermer-x" type="button" data-ferme aria-label="Fermer">×</button>
+    <form class="fenetre-corps formulaire" id="formReglages">
+      <h2 id="reglagesTitre">Réglages de la maîtresse</h2>
+      <p class="info">🔓 Mode maîtresse activé : toutes les cases s'ouvrent pour découvrir les défis à l'avance, et rien de ce que vous ouvrez n'est enregistré. Pensez à le quitter avant l'arrivée des élèves.</p>
+      <div class="champ">
+        <label for="champTitre">Titre du calendrier</label>
+        <input id="champTitre" maxlength="70" autocomplete="off">
+      </div>
+      <div class="champ">
+        <label for="champEleves">Prénoms des élèves <span class="petit" id="nbEleves"></span></label>
+        <textarea id="champEleves" rows="8" placeholder="Un prénom par ligne"></textarea>
+        <p class="petit">Un prénom par ligne. Ajoutez une initiale pour distinguer deux prénoms identiques (Léa M., Léa T.). La liste reste uniquement dans le navigateur de cet ordinateur : rien n'est envoyé sur Internet.</p>
+      </div>
+      <div class="champ">
+        <label for="champCode">Code secret de l'espace maîtresse</label>
+        <input id="champCode" maxlength="12" autocomplete="off">
+      </div>
+      <div class="actions"><button class="btn btn--rouge" type="submit">Enregistrer les réglages</button></div>
+    </form>
+    <div class="fenetre-corps zone-danger">
+      <h3>Remettre à zéro</h3>
+      <div class="actions actions--gauche">
+        <button class="btn btn--petit" type="button" id="btnToutRefermer">Refermer toutes les cases</button>
+        <button class="btn btn--petit" type="button" id="btnEffacerTirages">Effacer les tirages au sort</button>
+        <button class="btn btn--petit" type="button" id="btnEffacerPerso">Rétablir tous les défis d'origine</button>
+      </div>
+      <div class="actions actions--gauche">
+        <button class="btn btn--or" type="button" id="btnQuitterMaitresse">Quitter le mode maîtresse</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+"use strict";
+
+/* =====================================================================
+   LES 12 DÉFIS — modifiables ici ou directement dans l'application
+   (bouton ⚙️ → code → ouvrir une case → « Modifier ce défi »).
+   type "jour"   : à faire le jour même
+   type "demain" : à préparer pour le jour de classe suivant
+   {prochain}    : remplacé par « demain », « lundi », « jeudi »…
+   ===================================================================== */
+var DEFIS = [
+  { date: "2026-11-30", emoji: "🌟", titre: "Le bonjour en or", type: "jour",
+    texte: "Aujourd'hui, dis bonjour avec un grand sourire à chaque personne que tu croises : tes camarades, la maîtresse, les adultes de la cantine, de la garderie, du ménage… Et n'oublie pas les mots magiques : s'il te plaît, merci, pardon !" },
+  { date: "2026-12-01", emoji: "💌", titre: "Le compliment surprise", type: "jour", tirage: true, verbe: "écrit un compliment à",
+    texte: "Tire au sort le prénom d'un camarade et écris-lui un joli compliment sur un petit papier. Parle de ce qu'il fait bien ou de ce que tu aimes chez lui : « Tu aides toujours les autres », « Tu me fais rire »… Ce soir, chacun repart avec le sien !" },
+  { date: "2026-12-03", emoji: "🧦", titre: "Les chaussettes dépareillées", type: "demain",
+    rappel: "tout le monde porte deux chaussettes différentes !",
+    texte: "{Prochain}, viens à l'école avec deux chaussettes différentes ! Plus elles sont rigolotes, mieux c'est. Comme nos chaussettes, nous sommes tous différents… et c'est ce qui rend notre classe si belle." },
+  { date: "2026-12-04", emoji: "📸", titre: "Mon meilleur souvenir", type: "jour",
+    texte: "Écris (et dessine si tu veux) un bon moment vécu en classe depuis la rentrée : une sortie, un fou rire, une réussite, un jeu… Ensemble, on affiche tous les souvenirs sur le mur des bons moments de la classe." },
+  { date: "2026-12-07", emoji: "👼", titre: "L'ange gardien secret", type: "jour", tirage: true, secret: true, verbe: "veille sur",
+    texte: "Tire au sort un camarade : aujourd'hui, tu es son ange gardien ! Aide-le, encourage-le, prête-lui ce dont il a besoin… sans te faire repérer. À la fin de la journée, chacun essaie de deviner qui était son ange gardien." },
+  { date: "2026-12-08", emoji: "🎅", titre: "L'accessoire de Noël", type: "demain",
+    rappel: "on porte tous un accessoire de Noël !",
+    texte: "{Prochain}, viens à l'école avec un accessoire de Noël : bonnet, serre-tête de renne, pull ou chaussettes à motifs, nœud rouge, guirlande autour du cou… La classe sera aux couleurs de Noël !" },
+  { date: "2026-12-10", emoji: "🍎", titre: "Une surprise pour la maîtresse", type: "jour",
+    texte: "Aujourd'hui, toute la classe fait plaisir à la maîtresse : on se range dans le calme, on lève la main avant de parler, on laisse la classe toute propre… Et chacun lui écrit un petit mot ou lui fait un dessin pour dire ce qu'il aime dans la classe." },
+  { date: "2026-12-11", emoji: "😂", titre: "La blague de Noël", type: "demain",
+    rappel: "c'est le jour des blagues de Noël !",
+    texte: "Pour {prochain}, prépare une blague ou une devinette de Noël à raconter à la classe. Une seule règle : une blague gentille, qui fait rire tout le monde et ne se moque de personne !" },
+  { date: "2026-12-14", emoji: "💐", titre: "Merci les grands !", type: "jour",
+    texte: "Les adultes de l'école nous aident tous les jours : à la cantine, à la garderie, au ménage, à la direction… Par petits groupes, fabriquez-leur une carte de remerciement et allez la leur offrir avec un grand sourire." },
+  { date: "2026-12-15", emoji: "🤫", titre: "Le défi des anniversaires", type: "jour",
+    texte: "Défi d'équipe ! Toute la classe doit se ranger en une seule ligne, du 1er janvier au 31 décembre, selon la date d'anniversaire de chacun… SANS PARLER ! Gestes et mimes autorisés. Ensuite, on vérifie ensemble : avez-vous réussi ?" },
+  { date: "2026-12-17", emoji: "🎉", titre: "Sur notre 31 !", type: "demain",
+    rappel: "tout le monde est en tenue de fête !",
+    texte: "{Prochain}, c'est le dernier jour de classe avant les vacances : viens avec ta plus belle tenue de fête ! Paillettes, nœud papillon, jolie robe, chemise, couleurs qui brillent… On termine l'année en beauté !" },
+  { date: "2026-12-18", emoji: "💫", titre: "La chaîne des compliments", type: "jour",
+    texte: "Pour finir en beauté, asseyez-vous en cercle. Chacun fait un compliment à son voisin de droite, jusqu'à faire le tour complet de la classe. Puis tous ensemble, souhaitez de joyeuses fêtes aux adultes de l'école. Joyeux Noël et bonnes vacances !" }
+];
+DEFIS.forEach(function (d, i) { d.id = "d" + (i + 1); });
+
+/* Place de chaque date sur le sapin (numéros = ordre chronologique, 0 = 30 nov.).
+   Le 18 décembre est l'étoile au sommet. */
+var DISPOSITION = [
+  { sorte: "etoile", cases: [11] },
+  { sorte: "vert", cases: [5] },
+  { sorte: "vert", cases: [1, 8] },
+  { sorte: "vert", cases: [6, 0, 3] },
+  { sorte: "vert", cases: [9, 2, 10, 4] },
+  { sorte: "tronc", cases: [7] }
+];
+var VARIANTES = [1, 2, 3, 3, 1, 2, 2, 3, 1, 2];
+
+var PREFIXE = "avent-cm1-2026:";
+var CODE_DEFAUT = "1225";
+var TITRE_DEFAUT = "Le calendrier de l'Avent des CM1";
+
+/* ---------- Dates ---------- */
+var JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+var JOURS_COURTS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
+var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+var MOIS_COURTS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+
+function versDate(iso) { var p = iso.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+function deux(n) { return (n < 10 ? "0" : "") + n; }
+function versIso(d) { return d.getFullYear() + "-" + deux(d.getMonth() + 1) + "-" + deux(d.getDate()); }
+function numeroJour(n) { return n === 1 ? "1er" : String(n); }
+function dateLongue(iso) { var d = versDate(iso); return JOURS[d.getDay()] + " " + numeroJour(d.getDate()) + " " + MOIS[d.getMonth()]; }
+function majuscule(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function dateDuJour() {
+  var m = /(?:[?&]date=|#date-)(\d{4}-\d{2}-\d{2})/.exec(location.search + location.hash);
+  return m ? m[1] : versIso(new Date());
+}
+
+/* ---------- Mémoire du navigateur ---------- */
+function lire(cle, defaut) {
+  try { var v = localStorage.getItem(PREFIXE + cle); return v === null ? defaut : JSON.parse(v); }
+  catch (e) { return defaut; }
+}
+function ecrire(cle, valeur) {
+  try { localStorage.setItem(PREFIXE + cle, JSON.stringify(valeur)); } catch (e) { /* stockage indisponible */ }
+}
+
+var etat = {
+  ouvertes: new Set(lire("ouvertes", [])),
+  eleves: lire("eleves", []),
+  titre: lire("titre", TITRE_DEFAUT),
+  code: String(lire("code", CODE_DEFAUT)),
+  son: lire("son", true),
+  tirages: lire("tirages", {}),
+  perso: lire("perso", {}),
+  maitresse: false,
+  apercuOuvertes: new Set(),
+  apercuTirages: {},
+  absents: new Set(),
+  dejaTires: new Set()
+};
+var aujourdhui = dateDuJour();
+var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Petits outils ---------- */
+function $(sel, racine) { return (racine || document).querySelector(sel); }
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function aleatoire(n) {
+  if (window.crypto && window.crypto.getRandomValues) {
+    var t = new Uint32Array(1); window.crypto.getRandomValues(t); return t[0] % n;
+  }
+  return Math.floor(Math.random() * n);
+}
+function melange(liste) {
+  var a = liste.slice();
+  for (var i = a.length - 1; i > 0; i--) { var j = aleatoire(i + 1); var x = a[i]; a[i] = a[j]; a[j] = x; }
+  return a;
+}
+var minuterieToast = null;
+function toast(message) {
+  var t = $("#toast");
+  t.textContent = message;
+  t.classList.add("visible");
+  clearTimeout(minuterieToast);
+  minuterieToast = setTimeout(function () { t.classList.remove("visible"); }, 3200);
+}
+function confirmerDeuxFois(bouton, texteConfirmation, action) {
+  var minuterie = null;
+  var texteInitial = bouton.textContent;
+  function desarmer() { bouton.dataset.arme = ""; bouton.textContent = texteInitial; bouton.classList.remove("confirmer"); }
+  bouton.addEventListener("click", function () {
+    if (bouton.dataset.arme === "1") { clearTimeout(minuterie); desarmer(); action(); return; }
+    bouton.dataset.arme = "1";
+    bouton.textContent = texteConfirmation;
+    bouton.classList.add("confirmer");
+    minuterie = setTimeout(desarmer, 4000);
+  });
+}
+
+/* ---------- Défis ---------- */
+function defi(i) {
+  var base = DEFIS[i], perso = etat.perso[base.id] || {}, d = {};
+  Object.keys(base).forEach(function (k) { d[k] = base[k]; });
+  Object.keys(perso).forEach(function (k) { d[k] = perso[k]; });
+  return d;
+}
+function prochain(i) {
+  var suivant = DEFIS[i + 1];
+  if (!suivant) return null;
+  var lendemain = versDate(DEFIS[i].date);
+  lendemain.setDate(lendemain.getDate() + 1);
+  var consecutif = versIso(lendemain) === suivant.date;
+  return {
+    iso: suivant.date,
+    mot: consecutif ? "demain" : JOURS[versDate(suivant.date).getDay()],
+    libelle: (consecutif ? "demain, " : "") + dateLongue(suivant.date)
+  };
+}
+function texteDefi(i) {
+  var p = prochain(i), mot = p ? p.mot : "à la rentrée";
+  return defi(i).texte.replace(/\{prochain\}/g, mot).replace(/\{Prochain\}/g, majuscule(mot));
+}
+function estOuverte(i) { return etat.ouvertes.has(i) || (etat.maitresse && etat.apercuOuvertes.has(i)); }
+function peutOuvrir(i) { return etat.maitresse || DEFIS[i].date <= aujourdhui; }
+
+/* =====================================================================
+   SONS — jingle de Noël synthétisé (aucun fichier audio nécessaire)
+   ===================================================================== */
+var sons = (function () {
+  var ctx = null, maitre = null, bruit = null;
+  function pret() {
+    if (!etat.son) return null;
+    try {
+      if (!ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+        maitre = ctx.createGain();
+        maitre.gain.value = 0.6;
+        var comp = ctx.createDynamicsCompressor();
+        maitre.connect(comp); comp.connect(ctx.destination);
+      }
+      if (ctx.state === "suspended") ctx.resume();
+      return ctx;
+    } catch (e) { return null; }
+  }
+  function enveloppe(g, t, volume, duree) {
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(volume, 0.0002), t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + duree);
+  }
+  function cloche(t, f, duree, volume) {
+    [[1, 1, 1], [2, .45, .55], [3, .22, .35], [4.16, .12, .22], [5.43, .06, .15]].forEach(function (p) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = f * p[0];
+      enveloppe(g, t, volume * p[1], duree * p[2]);
+      o.connect(g); g.connect(maitre);
+      o.start(t); o.stop(t + duree * p[2] + 0.05);
+    });
+  }
+  function grelot(t, volume) {
+    if (!bruit) {
+      bruit = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.2), ctx.sampleRate);
+      var data = bruit.getChannelData(0);
+      for (var k = 0; k < data.length; k++) data[k] = Math.random() * 2 - 1;
+    }
+    var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = bruit; f.type = "bandpass"; f.frequency.value = 7800; f.Q.value = 0.9;
+    enveloppe(g, t, volume, 0.12);
+    s.connect(f); f.connect(g); g.connect(maitre);
+    s.start(t); s.stop(t + 0.16);
+  }
+  function note(t, f, duree, volume, type) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || "triangle"; o.frequency.value = f;
+    enveloppe(g, t, volume, duree);
+    o.connect(g); g.connect(maitre);
+    o.start(t); o.stop(t + duree + 0.05);
+    return o;
+  }
+  var E = 659.25, G = 783.99, C = 523.25, D = 587.33;
+  var MELODIE = [[E, 1], [E, 1], [E, 2], [E, 1], [E, 1], [E, 2], [E, 1], [G, 1], [C, 1.5], [D, .5], [E, 4]];
+  return {
+    debloquer: function () { pret(); },
+    jingle: function () {
+      if (!pret()) return;
+      var q = 0.2, t0 = ctx.currentTime + 0.06, t = t0;
+      MELODIE.forEach(function (n) { cloche(t, n[0], Math.max(0.5, n[1] * q * 2.2), 0.3); t += n[1] * q; });
+      for (var k = 0, tt = t0; tt < t - q; k++, tt += q / 2) grelot(tt, k % 2 ? 0.05 : 0.11);
+      for (var m = 0; m < 4; m++) {
+        note(t0 + m * 4 * q, 130.81, 0.45, 0.22);
+        note(t0 + (m * 4 + 2) * q, m === 3 ? 130.81 : 98, 0.45, 0.18);
+      }
+    },
+    clochette: function () {
+      if (!pret()) return;
+      var t = ctx.currentTime + 0.02;
+      cloche(t, 1318.5, 1.1, 0.16); cloche(t + 0.09, 1568, 1.3, 0.13);
+    },
+    bonk: function () {
+      if (!pret()) return;
+      var t = ctx.currentTime + 0.02;
+      var o = note(t, 330, 0.22, 0.25, "triangle");
+      o.frequency.exponentialRampToValueAtTime(180, t + 0.2);
+      note(t + 0.2, 160, 0.3, 0.22, "triangle");
+    },
+    tic: function () {
+      if (!pret()) return;
+      note(ctx.currentTime + 0.005, 1900, 0.04, 0.05, "square");
+    },
+    tada: function () {
+      if (!pret()) return;
+      var t = ctx.currentTime + 0.03;
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (f, k) { cloche(t + k * 0.08, f, 1.2, 0.22); });
+      [523.25, 659.25, 783.99].forEach(function (f) { cloche(t + 0.4, f, 1.6, 0.16); });
+      for (var k = 0; k < 6; k++) grelot(t + 0.4 + k * 0.08, 0.06);
+    }
+  };
+})();
+
+/* =====================================================================
+   NEIGE, ÉTOILES ET CONFETTIS
+   ===================================================================== */
+var ciel = $("#ciel"), cctx = ciel.getContext("2d");
+var fete = $("#confettis"), fctx = fete.getContext("2d");
+var L = 0, H = 0, flocons = [], etoiles = [], particules = [], precedent = 0;
+
+function redimensionner() {
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  L = window.innerWidth; H = window.innerHeight;
+  [ciel, fete].forEach(function (c) { c.width = Math.round(L * dpr); c.height = Math.round(H * dpr); });
+  cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var nb = reduit ? 30 : Math.min(200, Math.round(L * H / 9000));
+  flocons = [];
+  for (var k = 0; k < nb; k++) {
+    flocons.push({ x: Math.random() * L, y: Math.random() * H, r: 1 + Math.random() * 2.4,
+      v: 0.35 + Math.random() * 0.9, phase: Math.random() * 6.28, a: 0.45 + Math.random() * 0.5 });
+  }
+  etoiles = [];
+  for (var e = 0; e < 70; e++) {
+    etoiles.push({ x: Math.random() * L, y: Math.random() * H * 0.6, r: 0.5 + Math.random() * 1.2, phase: Math.random() * 6.28 });
+  }
+}
+function lancerConfettis(element) {
+  if (reduit) return;
+  var r = element.getBoundingClientRect();
+  var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  var couleurs = ["#f5c84c", "#d33a3f", "#f5f8fd", "#34a56b", "#ffe7a3"];
+  for (var k = 0; k < 110; k++) {
+    var angle = Math.random() * Math.PI * 2, force = 4 + Math.random() * 11;
+    particules.push({
+      x: cx, y: cy, vx: Math.cos(angle) * force, vy: Math.sin(angle) * force - 6,
+      rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.4,
+      t: 5 + Math.random() * 7, c: couleurs[k % couleurs.length],
+      forme: k % 3, vie: 1
+    });
+  }
+}
+function dessinerEtoile(c, x, y, r) {
+  c.beginPath();
+  for (var k = 0; k < 10; k++) {
+    var rr = k % 2 ? r * 0.45 : r, a = -Math.PI / 2 + k * Math.PI / 5;
+    c[k ? "lineTo" : "moveTo"](x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+  }
+  c.closePath(); c.fill();
+}
+function boucle(temps) {
+  var dt = precedent ? Math.min(50, temps - precedent) / 16.67 : 1;
+  precedent = temps;
+  cctx.clearRect(0, 0, L, H);
+  etoiles.forEach(function (e) {
+    cctx.globalAlpha = 0.35 + 0.35 * Math.sin(temps / 900 + e.phase);
+    cctx.fillStyle = "#ffe7a3";
+    cctx.beginPath(); cctx.arc(e.x, e.y, e.r, 0, 6.283); cctx.fill();
+  });
+  cctx.fillStyle = "#ffffff";
+  flocons.forEach(function (f) {
+    f.y += f.v * dt;
+    f.x += Math.sin(temps / 1400 + f.phase) * 0.35 * dt;
+    if (f.y > H + 5) { f.y = -5; f.x = Math.random() * L; }
+    cctx.globalAlpha = f.a;
+    cctx.beginPath(); cctx.arc(f.x, f.y, f.r, 0, 6.283); cctx.fill();
+  });
+  cctx.globalAlpha = 1;
+
+  fctx.clearRect(0, 0, L, H);
+  if (particules.length) {
+    particules = particules.filter(function (p) {
+      p.vy += 0.32 * dt; p.vx *= Math.pow(0.985, dt);
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      p.vie -= 0.006 * dt;
+      if (p.vie <= 0 || p.y > H + 30) return false;
+      fctx.save();
+      fctx.globalAlpha = Math.min(1, p.vie * 2);
+      fctx.fillStyle = p.c;
+      fctx.translate(p.x, p.y); fctx.rotate(p.rot);
+      if (p.forme === 0) fctx.fillRect(-p.t / 2, -p.t / 4, p.t, p.t / 2);
+      else if (p.forme === 1) { fctx.beginPath(); fctx.arc(0, 0, p.t / 3, 0, 6.283); fctx.fill(); }
+      else dessinerEtoile(fctx, 0, 0, p.t / 1.6);
+      fctx.restore();
+      return true;
+    });
+  }
+  requestAnimationFrame(boucle);
+}
+
+/* =====================================================================
+   LE SAPIN
+   ===================================================================== */
+var sapin = $("#sapin");
+
+function creerCase(i, sorte, variante) {
+  var d = versDate(DEFIS[i].date);
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "case case--" + sorte + (variante ? " v" + variante : "");
+  b.dataset.i = i;
+  b.innerHTML =
+    '<span class="case-inner">' +
+      '<span class="face face--avant">' +
+        '<span class="c-jour">' + JOURS_COURTS[d.getDay()] + '</span>' +
+        '<span class="c-num">' + d.getDate() + (d.getDate() === 1 ? "<small>er</small>" : "") + '</span>' +
+        '<span class="c-mois">' + MOIS_COURTS[d.getMonth()] + '</span>' +
+      '</span>' +
+      '<span class="face face--arriere"><span class="c-emoji"></span><span class="c-titre"></span></span>' +
+    '</span>';
+  return b;
+}
+function construireSapin() {
+  sapin.innerHTML = "";
+  var feuillage = document.createElement("div");
+  feuillage.className = "feuillage";
+  var v = 0;
+  DISPOSITION.forEach(function (rang) {
+    var r = document.createElement("div");
+    r.className = "rang rang--" + rang.sorte;
+    rang.cases.forEach(function (i) {
+      r.appendChild(creerCase(i, rang.sorte, rang.sorte === "vert" ? VARIANTES[v++] : 0));
+    });
+    if (rang.sorte === "vert") feuillage.appendChild(r);
+    else {
+      if (rang.sorte === "tronc") sapin.appendChild(feuillage);
+      sapin.appendChild(r);
+    }
+  });
+}
+function majCases() {
+  sapin.querySelectorAll(".case").forEach(function (b) {
+    var i = Number(b.dataset.i), d = defi(i), ouverte = estOuverte(i);
+    b.classList.toggle("ouverte", ouverte);
+    $(".c-emoji", b).textContent = d.emoji;
+    $(".c-titre", b).textContent = d.titre;
+    b.setAttribute("aria-label", majuscule(dateLongue(d.date)) + (ouverte ? " : " + d.titre : ""));
+  });
+}
+function ajusterSapin() {
+  var sc = $("#scene"), cs = getComputedStyle(sc);
+  var h = sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  var l = sc.clientWidth;
+  var s = Math.max(44, Math.min(h / 7.05, l / 4.75, 178));
+  sapin.style.setProperty("--s", s.toFixed(1) + "px");
+}
+
+var occupe = false;
+function cliquerCase(b) {
+  if (occupe) return;
+  var i = Number(b.dataset.i);
+  if (estOuverte(i)) { sons.clochette(); montrerDefi(i, b); return; }
+  if (!peutOuvrir(i)) {
+    b.classList.remove("tremble"); void b.offsetWidth; b.classList.add("tremble");
+    sons.bonk();
+    toast("Patience ! Cette case s'ouvrira le " + dateLongue(DEFIS[i].date) + ". ⏳");
+    return;
+  }
+  occupe = true;
+  if (etat.maitresse) etat.apercuOuvertes.add(i);
+  else { etat.ouvertes.add(i); ecrire("ouvertes", Array.from(etat.ouvertes)); }
+  b.classList.remove("tremble");
+  b.classList.add("ouverture");
+  majCases();
+  sons.jingle();
+  setTimeout(function () {
+    b.classList.remove("ouverture");
+    lancerConfettis(b);
+    montrerDefi(i, b);
+    occupe = false;
+  }, reduit ? 250 : 1150);
+}
+sapin.addEventListener("click", function (e) {
+  var b = e.target.closest(".case");
+  if (b) cliquerCase(b);
+});
+sapin.addEventListener("animationend", function (e) {
+  if (e.target.classList.contains("case")) e.target.classList.remove("tremble");
+});
+
+/* =====================================================================
+   EN-TÊTE ET RAPPELS
+   ===================================================================== */
+function majEntete() {
+  $("#titre").textContent = etat.titre;
+  $("#aujourdhui").textContent = majuscule(dateLongue(aujourdhui)) + " " + versDate(aujourdhui).getFullYear();
+  var premier = DEFIS[0].date, dernier = DEFIS[DEFIS.length - 1].date;
+  var restants = DEFIS.filter(function (d) { return d.date >= aujourdhui; }).length;
+  var html;
+  if (aujourdhui < premier) html = "Première case le " + dateLongue(premier) + " · <strong>12</strong> jours de classe avant les vacances";
+  else if (aujourdhui === dernier) html = "Dernier jour de classe : <strong>joyeuses fêtes !</strong> 🎄";
+  else if (restants === 0) html = "<strong>Joyeux Noël</strong> et bonnes vacances ! 🎁";
+  else html = "Plus que <strong>" + restants + "</strong> jour" + (restants > 1 ? "s" : "") + " de classe avant les vacances !";
+  $("#compte").innerHTML = html;
+}
+function majRappel() {
+  var el = $("#rappel"), texte = "";
+  for (var i = 0; i < DEFIS.length - 1; i++) {
+    var d = defi(i);
+    if (d.type === "demain" && DEFIS[i + 1].date === aujourdhui) {
+      texte = d.emoji + " Rappel : aujourd'hui, " + (d.rappel ? d.rappel : "c'est le défi « " + d.titre + " » !");
+    }
+  }
+  el.textContent = texte;
+  el.hidden = !texte;
+}
+
+/* =====================================================================
+   FENÊTRES
+   ===================================================================== */
+var pile = [];
+function ouvrirModale(id, retour) {
+  var m = document.getElementById(id);
+  m.hidden = false;
+  pile.push({ m: m, retour: retour || document.activeElement });
+  var f = $(".fenetre", m);
+  setTimeout(function () { f.focus({ preventScroll: true }); }, 30);
+}
+function fermerModale() {
+  var haut = pile.pop();
+  if (!haut) return;
+  haut.m.hidden = true;
+  if (haut.m.id === "modaleTirage") jetonTirage++;
+  if (haut.m.id === "modaleSimple") { jetonSimple++; $("#btnTirerUn").disabled = false; }
+  if (haut.retour && haut.retour.focus) haut.retour.focus({ preventScroll: true });
+}
+document.querySelectorAll(".voile").forEach(function (v) {
+  v.addEventListener("click", function (e) {
+    if (e.target.closest("[data-ferme]") || (e.target === v && v.hasAttribute("data-fond"))) fermerModale();
+  });
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && pile.length) { e.preventDefault(); fermerModale(); }
+});
+
+/* ---------- Défi ---------- */
+var defiCourant = 0;
+function remplirDefi(i) {
+  defiCourant = i;
+  var d = defi(i), p = prochain(i), badge = $("#defiBadge");
+  $("#defiRuban").textContent = "Défi n°" + (i + 1) + " · " + dateLongue(d.date);
+  $("#defiEmoji").textContent = d.emoji;
+  $("#defiTitre").textContent = d.titre;
+  if (d.type === "demain") {
+    badge.className = "badge badge--demain";
+    badge.textContent = "🌙 À préparer pour " + (p ? p.libelle : "la rentrée");
+  } else {
+    badge.className = "badge badge--jour";
+    badge.textContent = "☀️ Défi à relever aujourd'hui";
+  }
+  $("#defiTexte").textContent = texteDefi(i);
+  $("#btnDefiTirage").hidden = !d.tirage;
+  $("#defiMaitresse").hidden = !etat.maitresse;
+  $("#btnRefermerCase").hidden = !etat.ouvertes.has(i);
+  $("#defiVue").hidden = false;
+  $("#defiEdition").hidden = true;
+}
+function montrerDefi(i, origine) {
+  remplirDefi(i);
+  ouvrirModale("modaleDefi", origine);
+}
+$("#btnDefiTirage").addEventListener("click", function () { ouvrirTiragePaires(defiCourant); });
+$("#btnRefermerCase").addEventListener("click", function () {
+  etat.ouvertes.delete(defiCourant);
+  etat.apercuOuvertes.delete(defiCourant);
+  ecrire("ouvertes", Array.from(etat.ouvertes));
+  fermerModale();
+  majCases();
+  toast("La case du " + dateLongue(DEFIS[defiCourant].date) + " est refermée.");
+});
+
+/* Modification d'un défi */
+function majChampRappel() { $("#champRappel").hidden = $("#editType").value !== "demain"; }
+$("#editType").addEventListener("change", majChampRappel);
+$("#btnModifier").addEventListener("click", function () {
+  var d = defi(defiCourant);
+  $("#editEmoji").value = d.emoji;
+  $("#editTitre").value = d.titre;
+  $("#editTexte").value = d.texte;
+  $("#editType").value = d.type;
+  $("#editRappel").value = d.rappel || "";
+  $("#editTirage").checked = !!d.tirage;
+  $("#btnRetablir").hidden = !etat.perso[DEFIS[defiCourant].id];
+  majChampRappel();
+  $("#defiVue").hidden = true;
+  $("#defiEdition").hidden = false;
+  $("#editTitre").focus();
+});
+$("#btnAnnulerEdition").addEventListener("click", function () { remplirDefi(defiCourant); });
+$("#defiEdition").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var id = DEFIS[defiCourant].id;
+  etat.perso[id] = {
+    emoji: $("#editEmoji").value.trim() || "🎄",
+    titre: $("#editTitre").value.trim(),
+    texte: $("#editTexte").value.trim(),
+    type: $("#editType").value,
+    rappel: $("#editRappel").value.trim(),
+    tirage: $("#editTirage").checked
+  };
+  ecrire("perso", etat.perso);
+  remplirDefi(defiCourant); majCases(); majRappel();
+  toast("Défi enregistré ✔");
+});
+$("#btnRetablir").addEventListener("click", function () {
+  delete etat.perso[DEFIS[defiCourant].id];
+  ecrire("perso", etat.perso);
+  remplirDefi(defiCourant); majCases(); majRappel();
+  toast("Défi d'origine rétabli.");
+});
+
+/* =====================================================================
+   TIRAGES AU SORT
+   ===================================================================== */
+function remplirPuces(conteneur, auChangement) {
+  conteneur.innerHTML = "";
+  etat.eleves.forEach(function (nom) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "puce" + (etat.absents.has(nom) ? " absent" : "");
+    b.textContent = nom;
+    b.setAttribute("aria-pressed", etat.absents.has(nom) ? "false" : "true");
+    b.title = "Touchez pour marquer présent ou absent";
+    b.addEventListener("click", function () {
+      if (etat.absents.has(nom)) etat.absents.delete(nom); else etat.absents.add(nom);
+      b.classList.toggle("absent", etat.absents.has(nom));
+      b.setAttribute("aria-pressed", etat.absents.has(nom) ? "false" : "true");
+      if (auChangement) auChangement();
+    });
+    conteneur.appendChild(b);
+  });
+}
+function presents() { return etat.eleves.filter(function (n) { return !etat.absents.has(n); }); }
+
+/* Un camarade pour chacun : une seule grande boucle, donc personne ne se tire
+   lui-même et chacun reçoit exactement une attention. */
+function faireBoucle(noms) {
+  var m = melange(noms);
+  return m.map(function (n, k) { return [n, m[(k + 1) % m.length]]; });
+}
+var tirageDefi = 0, jetonTirage = 0;
+function tiragesCourants() { return etat.maitresse ? etat.apercuTirages : etat.tirages; }
+function ouvrirTiragePaires(i) {
+  tirageDefi = i;
+  var d = defi(i);
+  $("#tirageTitre").textContent = d.emoji + " " + d.titre;
+  rendreTirage();
+  ouvrirModale("modaleTirage");
+}
+function rendreTirage() {
+  jetonTirage++;
+  var d = defi(tirageDefi), corps = $("#tirageCorps");
+  if (etat.eleves.length < 2) {
+    corps.innerHTML = '<p class="vide">Pour faire le tirage, ajoutez d\'abord la liste des élèves : bouton ⚙️ en haut à droite, puis le code de la maîtresse.</p>';
+    return;
+  }
+  var sauve = tiragesCourants()[d.id] || (etat.maitresse ? etat.tirages[d.id] : null);
+  if (sauve) rendrePaires(sauve, d); else rendrePresence(d);
+}
+function rendrePresence(d) {
+  var corps = $("#tirageCorps");
+  corps.innerHTML =
+    '<p class="consigne">Qui est absent aujourd\'hui ? Touchez son prénom pour le retirer du tirage.</p>' +
+    '<div class="puces" id="pucesPresence"></div>' +
+    '<p class="petit" id="nbPresents"></p>' +
+    '<div class="actions"><button class="btn btn--rouge" type="button" id="btnLancer">🎲 Lancer le tirage !</button></div>';
+  function compter() { var n = presents().length; $("#nbPresents").textContent = n + " élève" + (n > 1 ? "s" : "") + " présent" + (n > 1 ? "s" : ""); }
+  remplirPuces($("#pucesPresence"), compter);
+  compter();
+  $("#btnLancer").addEventListener("click", function () { lancerTiragePaires(d); });
+}
+function lancerTiragePaires(d) {
+  var liste = presents();
+  if (liste.length < 2) { toast("Il faut au moins 2 élèves présents."); return; }
+  var jeton = ++jetonTirage, corps = $("#tirageCorps");
+  $("#btnLancer").disabled = true;
+  var puces = Array.prototype.slice.call(corps.querySelectorAll(".puce:not(.absent)"));
+  var n = 0, total = reduit ? 1 : 18;
+  (function pas() {
+    if (jeton !== jetonTirage) return;
+    puces.forEach(function (p) { p.classList.remove("eclat"); });
+    if (n++ < total) {
+      puces[aleatoire(puces.length)].classList.add("eclat");
+      sons.tic();
+      setTimeout(pas, 60 + n * 9);
+      return;
+    }
+    var t = { paires: faireBoucle(liste), le: aujourdhui };
+    tiragesCourants()[d.id] = t;
+    if (!etat.maitresse) ecrire("tirages", etat.tirages);
+    sons.tada();
+    rendrePaires(t, d);
+    lancerConfettis($("#tirageTitre"));
+  })();
+}
+function rendrePaires(t, d) {
+  var corps = $("#tirageCorps");
+  var verbe = d.verbe || "a tiré au sort";
+  var paires = t.paires.slice().sort(function (a, b) { return a[0].localeCompare(b[0], "fr"); });
+  corps.innerHTML =
+    '<p class="consigne">' + (d.secret
+      ? "Chacun vient toucher son prénom pour découvrir son camarade… chut, c'est un secret !"
+      : "Chacun vient toucher son prénom pour découvrir le camarade tiré au sort.") + '</p>' +
+    '<div class="grille-paires" id="grillePaires"></div>' +
+    '<div class="actions">' +
+      '<button class="btn btn--or" type="button" id="btnToutMontrer">👀 Tout montrer</button>' +
+      '<button class="btn" type="button" id="btnRefaire">🔄 Refaire le tirage</button>' +
+    '</div>';
+  var grille = $("#grillePaires");
+  paires.forEach(function (p) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "ct"; b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-label", p[0] + " : toucher pour découvrir");
+    b.innerHTML =
+      '<span class="ct-inner">' +
+        '<span class="ct-face ct-avant">' + esc(p[0]) + '<small>touche pour découvrir</small></span>' +
+        '<span class="ct-face ct-arriere"><small>' + esc(p[0]) + " " + esc(verbe) + '</small><strong>' + esc(p[1]) + '</strong></span>' +
+      '</span>';
+    var minuterie = null;
+    b.addEventListener("click", function () {
+      var montre = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", montre ? "true" : "false");
+      clearTimeout(minuterie);
+      if (montre) {
+        sons.clochette();
+        if (d.secret) minuterie = setTimeout(function () { b.setAttribute("aria-pressed", "false"); }, 5000);
+      }
+    });
+    grille.appendChild(b);
+  });
+  var tout = false;
+  $("#btnToutMontrer").addEventListener("click", function () {
+    tout = !tout;
+    grille.querySelectorAll(".ct").forEach(function (c) { c.setAttribute("aria-pressed", tout ? "true" : "false"); });
+    this.textContent = tout ? "🙈 Tout cacher" : "👀 Tout montrer";
+  });
+  confirmerDeuxFois($("#btnRefaire"), "Sûr ? Cliquez encore pour refaire", function () {
+    delete tiragesCourants()[d.id];
+    if (!etat.maitresse) ecrire("tirages", etat.tirages);
+    rendrePresence(d);
+  });
+}
+
+/* Un seul prénom */
+var jetonSimple = 0;
+function majDejaSortis() {
+  var deja = etat.eleves.filter(function (n) { return etat.dejaTires.has(n); });
+  $("#dejaSortis").textContent = deja.length ? "Déjà tirés : " + deja.join(", ") : "";
+  $("#actionsRemettre").hidden = !deja.length;
+  var nbAbs = etat.absents.size;
+  $("#resumeAbsents").textContent = "Élèves absents aujourd'hui" + (nbAbs ? " (" + nbAbs + ")" : "");
+}
+function ouvrirTirageSimple() {
+  var slot = $("#slot");
+  slot.classList.remove("gagnant");
+  var vide = etat.eleves.length === 0;
+  slot.classList.toggle("slot--info", vide);
+  slot.textContent = vide ? "Ajoutez d'abord la liste des élèves : bouton ⚙️, puis le code de la maîtresse." : "?";
+  $("#actionsSimple").hidden = vide;
+  $("#detailsAbsents").hidden = vide;
+  remplirPuces($("#pucesSimple"), majDejaSortis);
+  majDejaSortis();
+  if (vide) $("#actionsRemettre").hidden = true;
+  ouvrirModale("modaleSimple");
+}
+$("#btnTirageSimple").addEventListener("click", ouvrirTirageSimple);
+$("#btnTirerUn").addEventListener("click", function () {
+  var slot = $("#slot"), bouton = this;
+  var tous = presents();
+  if (!tous.length) { toast("Aucun élève présent."); return; }
+  var reserve = tous.filter(function (n) { return !etat.dejaTires.has(n); });
+  if (!reserve.length) { etat.dejaTires.clear(); reserve = tous; toast("Tout le monde est passé : on recommence !"); }
+  var choisi = reserve[aleatoire(reserve.length)];
+  var jeton = ++jetonSimple, k = 0, etapes = reduit ? 1 : 22, dernier = "";
+  bouton.disabled = true;
+  slot.classList.remove("gagnant");
+  (function pas() {
+    if (jeton !== jetonSimple) return;
+    if (k < etapes) {
+      var nom = tous[aleatoire(tous.length)];
+      if (tous.length > 1) while (nom === dernier) nom = tous[aleatoire(tous.length)];
+      dernier = nom; slot.textContent = nom;
+      sons.tic(); k++;
+      setTimeout(pas, 40 + k * k * 0.4);
+      return;
+    }
+    slot.textContent = choisi;
+    slot.classList.add("gagnant");
+    sons.tada();
+    lancerConfettis(slot);
+    etat.dejaTires.add(choisi);
+    majDejaSortis();
+    bouton.disabled = false;
+  })();
+});
+$("#btnRemettre").addEventListener("click", function () {
+  etat.dejaTires.clear();
+  majDejaSortis();
+  $("#slot").textContent = "?";
+  $("#slot").classList.remove("gagnant");
+});
+
+/* =====================================================================
+   ESPACE MAÎTRESSE
+   ===================================================================== */
+function activerMaitresse(actif) {
+  etat.maitresse = actif;
+  if (!actif) { etat.apercuOuvertes.clear(); etat.apercuTirages = {}; }
+  $("#bandeauMaitresse").hidden = !actif;
+  $("#btnMaitresse").setAttribute("aria-pressed", actif ? "true" : "false");
+  majCases();
+}
+function majNbEleves() {
+  var n = analyserEleves($("#champEleves").value).length;
+  $("#nbEleves").textContent = n ? "(" + n + " élève" + (n > 1 ? "s" : "") + ")" : "";
+}
+function analyserEleves(texte) {
+  var vus = new Set();
+  return texte.split(/[\n,;]+/).map(function (s) { return s.trim(); }).filter(function (s) {
+    if (!s || vus.has(s)) return false;
+    vus.add(s); return true;
+  });
+}
+function ouvrirReglages() {
+  $("#champTitre").value = etat.titre;
+  $("#champEleves").value = etat.eleves.join("\n");
+  $("#champCode").value = etat.code;
+  majNbEleves();
+  ouvrirModale("modaleReglages");
+}
+$("#champEleves").addEventListener("input", majNbEleves);
+$("#btnMaitresse").addEventListener("click", function () {
+  if (etat.maitresse) { ouvrirReglages(); return; }
+  $("#champCodeSaisi").value = "";
+  $("#codeErreur").hidden = true;
+  ouvrirModale("modaleCode");
+  setTimeout(function () { $("#champCodeSaisi").focus(); }, 60);
+});
+$("#formCode").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var champ = $("#champCodeSaisi");
+  if (champ.value.trim() === etat.code) {
+    fermerModale();
+    activerMaitresse(true);
+    ouvrirReglages();
+  } else {
+    $("#codeErreur").hidden = false;
+    champ.classList.remove("secoue"); void champ.offsetWidth; champ.classList.add("secoue");
+    champ.select();
+    sons.bonk();
+  }
+});
+$("#formReglages").addEventListener("submit", function (e) {
+  e.preventDefault();
+  etat.titre = $("#champTitre").value.trim() || TITRE_DEFAUT;
+  etat.eleves = analyserEleves($("#champEleves").value);
+  var code = $("#champCode").value.trim();
+  if (code.length >= 3) etat.code = code;
+  ecrire("titre", etat.titre);
+  ecrire("eleves", etat.eleves);
+  ecrire("code", etat.code);
+  etat.absents.forEach(function (n) { if (etat.eleves.indexOf(n) < 0) etat.absents.delete(n); });
+  majEntete();
+  fermerModale();
+  toast(code.length >= 3 || !code ? "Réglages enregistrés ✔" : "Réglages enregistrés (le code doit faire au moins 3 caractères).");
+});
+confirmerDeuxFois($("#btnToutRefermer"), "Sûr ? Cliquez encore", function () {
+  etat.ouvertes.clear(); etat.apercuOuvertes.clear();
+  ecrire("ouvertes", []);
+  majCases();
+  toast("Toutes les cases sont refermées.");
+});
+confirmerDeuxFois($("#btnEffacerTirages"), "Sûr ? Cliquez encore", function () {
+  etat.tirages = {}; etat.apercuTirages = {};
+  ecrire("tirages", {});
+  toast("Tirages au sort effacés.");
+});
+confirmerDeuxFois($("#btnEffacerPerso"), "Sûr ? Cliquez encore", function () {
+  etat.perso = {};
+  ecrire("perso", {});
+  majCases(); majRappel();
+  toast("Tous les défis d'origine sont rétablis.");
+});
+function quitterMaitresse() {
+  while (pile.length) fermerModale();
+  activerMaitresse(false);
+  toast("Mode maîtresse terminé : le calendrier est prêt pour la classe.");
+}
+$("#btnQuitterMaitresse").addEventListener("click", quitterMaitresse);
+$("#btnBandeauQuitter").addEventListener("click", quitterMaitresse);
+$("#btnBandeauReglages").addEventListener("click", ouvrirReglages);
+
+/* =====================================================================
+   SON ET PLEIN ÉCRAN
+   ===================================================================== */
+function majBoutonSon() {
+  var b = $("#btnSon");
+  b.textContent = etat.son ? "🔊" : "🔇";
+  b.setAttribute("aria-label", etat.son ? "Son activé" : "Son coupé");
+  b.title = etat.son ? "Couper le son" : "Remettre le son";
+}
+$("#btnSon").addEventListener("click", function () {
+  etat.son = !etat.son;
+  ecrire("son", etat.son);
+  majBoutonSon();
+  if (etat.son) sons.clochette();
+});
+var btnEcran = $("#btnEcran");
+if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) btnEcran.hidden = true;
+btnEcran.addEventListener("click", function () {
+  var doc = document, el = doc.documentElement;
+  try {
+    if (doc.fullscreenElement || doc.webkitFullscreenElement) {
+      var sortie = doc.exitFullscreen ? doc.exitFullscreen() : doc.webkitExitFullscreen();
+      if (sortie && sortie.catch) sortie.catch(function () {});
+    } else {
+      var entree = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      if (entree && entree.catch) entree.catch(function () { toast("Le plein écran n'est pas disponible ici."); });
+    }
+  } catch (e) { toast("Le plein écran n'est pas disponible ici."); }
+});
+
+/* =====================================================================
+   DÉMARRAGE
+   ===================================================================== */
+if (location.hash === "#code-oublie") {
+  etat.code = CODE_DEFAUT;
+  ecrire("code", CODE_DEFAUT);
+  setTimeout(function () { toast("Le code de l'espace maîtresse est revenu à " + CODE_DEFAUT + "."); }, 400);
+}
+document.addEventListener("pointerdown", function () { sons.debloquer(); }, { once: true });
+
+construireSapin();
+majCases();
+majEntete();
+majRappel();
+majBoutonSon();
+ajusterSapin();
+redimensionner();
+requestAnimationFrame(boucle);
+
+if (window.ResizeObserver) new ResizeObserver(ajusterSapin).observe($("#scene"));
+window.addEventListener("resize", function () { ajusterSapin(); redimensionner(); });
+
+/* Si l'écran reste allumé toute la nuit, la date se met à jour toute seule. */
+setInterval(function () {
+  var d = dateDuJour();
+  if (d !== aujourdhui) { aujourdhui = d; majEntete(); majRappel(); majCases(); }
+}, 60000);
+</script>
+</body>
+</html>
