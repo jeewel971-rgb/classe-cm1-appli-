@@ -5,18 +5,15 @@
 // Colle ici la configuration de TON projet Firebase (voir README.md).
 // Tant que c'est `null`, l'appli tourne en « mode démo » : tout reste
 // sur l'appareil, rien n'est partagé avec la famille.
-export const FIREBASE_CONFIG = null;
-/* Exemple :
 export const FIREBASE_CONFIG = {
-  apiKey: "AIza...",
-  authDomain: "miss-france-famille.firebaseapp.com",
-  databaseURL: "https://miss-france-famille-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "miss-france-famille",
-  storageBucket: "miss-france-famille.appspot.com",
-  messagingSenderId: "1234567890",
-  appId: "1:1234567890:web:abcdef",
+  apiKey: "AIzaSyDqhEJeBc4NujAovAGBYDYPuGH7TZzruR8",
+  authDomain: "miss-france-2027-f8d8b.firebaseapp.com",
+  databaseURL: "https://miss-france-2027-f8d8b-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "miss-france-2027-f8d8b",
+  storageBucket: "miss-france-2027-f8d8b.firebasestorage.app",
+  messagingSenderId: "774976139203",
+  appId: "1:774976139203:web:2fe88c444a0c35556a5776",
 };
-*/
 
 // Format de l'émission
 export const NB_DEMI = 15; // demi-finalistes
