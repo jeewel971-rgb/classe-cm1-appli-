@@ -163,7 +163,7 @@ function joinScreen() {
     </div>
     <form class="panel" data-form="join">
       <label for="f-name"><b>Ton prénom</b></label>
-      <input id="f-name" class="field" maxlength="20" autocomplete="given-name" placeholder="Ex. Mamie Jo" value="${esc(ui.drafts['f-name'] || '')}" required>
+      <input id="f-name" class="field" maxlength="20" autocomplete="given-name" placeholder="Prénom ou surnom" value="${esc(ui.drafts['f-name'] || '')}" required>
       <button class="btn" type="submit">Je participe</button>
     </form>
     ${list.length ? `<div style="display:grid;gap:10px"><p><b>Déjà inscrit ?</b> <span class="muted">Touche ton prénom pour reprendre ton profil.</span></p>
