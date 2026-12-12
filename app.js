@@ -1,6 +1,6 @@
-import { CANDIDATES, BY_ID } from './data.js';
-import { NB_DEMI, NB_FINAL, SHOW_START, POINTS } from './config.js';
-import { openStore } from './store.js';
+import { CANDIDATES, BY_ID } from './data.js?v=2';
+import { NB_DEMI, NB_CHOIX, NB_FINAL, SHOW_START, POINTS } from './config.js?v=2';
+import { openStore } from './store.js?v=2';
 
 // ── Utilitaires ─────────────────────────────────────────────
 const $ = (s) => document.querySelector(s);
@@ -159,7 +159,7 @@ function joinScreen() {
     <div class="fan" aria-hidden="true">${fan}</div>
     <div style="display:grid;gap:10px">
       <h1>Qui sera <em>Miss France 2027</em> ?</h1>
-      <p class="muted">Samedi 12 décembre, 21h10 sur TF1. Choisis tes 15 demi-finalistes et ton top 5 parmi les 31 candidates. Le meilleur pronostiqueur de la famille monte sur le podium.</p>
+      <p class="muted">Samedi 12 décembre, 21h10 sur TF1. Choisis ${NB_CHOIX} miss pour la demi-finale et ton top ${NB_FINAL} parmi les 31 candidates. Le meilleur pronostiqueur de la famille monte sur le podium.</p>
     </div>
     <form class="panel" data-form="join">
       <label for="f-name"><b>Ton prénom</b></label>
@@ -179,23 +179,23 @@ function pronosTab() {
   const n15 = p.top15.length;
   const n5 = p.top5.filter(Boolean).length;
   const steps = `<div class="steps">
-    <button type="button" class="step ${ui.step === 1 ? 'on' : ''} ${n15 === NB_DEMI ? 'ok' : ''}" data-act="step" data-id="1"><b>1. Mes ${NB_DEMI} demi-finalistes</b><span>${n15}/${NB_DEMI} choisies</span></button>
+    <button type="button" class="step ${ui.step === 1 ? 'on' : ''} ${n15 === NB_CHOIX ? 'ok' : ''}" data-act="step" data-id="1"><b>1. Mes ${NB_CHOIX} miss</b><span>${n15}/${NB_CHOIX} choisies</span></button>
     <button type="button" class="step ${ui.step === 2 ? 'on' : ''} ${n5 === NB_FINAL ? 'ok' : ''}" data-act="step" data-id="2"><b>2. Mon top ${NB_FINAL}</b><span>${n5}/${NB_FINAL} placées</span></button>
   </div>`;
   if (ui.step === 1) {
     return `<section>${steps}
-      <div class="sec-h"><h2>Choisis tes ${NB_DEMI} demi-finalistes</h2><span class="muted small">Touche une miss pour l'ajouter ou la retirer.</span></div>
+      <div class="sec-h"><h2>Choisis tes ${NB_CHOIX} miss pour la demi-finale</h2><span class="muted small">Touche une miss pour l'ajouter ou la retirer.</span></div>
       <div class="grid">${CANDIDATES.map((c) => card(c, { act: 'pick', sel: p.top15.includes(c.id), badge: p.top15.includes(c.id) ? badge('✓') : '' })).join('')}</div>
-      <div class="sticky-cta"><button class="btn ${n15 === NB_DEMI ? 'gold' : ''}" type="button" data-act="step" data-id="2">${n15 === NB_DEMI ? `Suivant : mon top ${NB_FINAL}` : `${n15}/${NB_DEMI} choisies`}</button></div>
+      <div class="sticky-cta"><button class="btn ${n15 === NB_CHOIX ? 'gold' : ''}" type="button" data-act="step" data-id="2">${n15 === NB_CHOIX ? `Suivant : mon top ${NB_FINAL}` : `${n15}/${NB_CHOIX} choisies`}</button></div>
     </section>`;
   }
   const mine = p.top15.map((id) => BY_ID[id]).sort((a, b) => a.region.localeCompare(b.region, 'fr'));
   return `<section>${steps}
     <div class="sec-h"><h2>Ton top ${NB_FINAL}</h2><span class="muted small">Touche une miss pour la placer à la première place libre. Touche une place pour la vider.</span></div>
     <div class="slots">${p.top5.map((cid, i) => slot(i, cid, 'unslot')).join('')}</div>
-    ${n5 === NB_FINAL && n15 === NB_DEMI ? `<p class="panel"><b>Pronos complets.</b> <span class="muted">Tu peux encore les modifier jusqu'à l'annonce des demi-finalistes.</span></p>` : ''}
+    ${n5 === NB_FINAL && n15 === NB_CHOIX ? `<p class="panel"><b>Pronos complets.</b> <span class="muted">Tu peux encore les modifier jusqu'à l'annonce des demi-finalistes.</span></p>` : ''}
     ${mine.length ? `<div class="grid sm">${mine.map((c) => { const i = p.top5.indexOf(c.id); return card(c, { act: 'place', sel: i >= 0, dim: i >= 0, badge: i >= 0 ? badge(i === 0 ? ICON.crown : i === 1 ? '1re' : i + 'e', 'l') : '', meta: false }); }).join('')}</div>`
-      : `<p class="panel muted">Commence par choisir tes ${NB_DEMI} demi-finalistes à l'étape 1.</p>`}
+      : `<p class="panel muted">Commence par choisir tes ${NB_CHOIX} miss à l'étape 1.</p>`}
   </section>`;
 }
 function slot(i, cid, act, mark = '', empty = 'Pas de choix') {
@@ -221,7 +221,7 @@ function picksView(p, R) {
   return `<div class="panel"><div class="row" style="justify-content:space-between"><b style="font-family:var(--serif);font-size:30px">${s.total} pts</b><span class="muted small">encore ${s.max - s.total} pts possibles</span></div>
     <span class="muted small">Demi-finalistes trouvées : ${s.demi}/${NB_DEMI} · Finalistes : ${s.fin}/${NB_FINAL} · Miss France : ${s.mf ? 'oui !' : R.final[0] ? 'non' : 'en attente'} · Dauphines exactes : ${s.dau}</span></div>
     <div class="slots">${p.top5.map((cid, i) => slot(i, cid, null, marks[i])).join('')}</div>
-    <h3 style="font-size:22px">Les ${NB_DEMI} demi-finalistes choisies</h3>
+    <h3 style="font-size:22px">Les ${NB_CHOIX} miss choisies pour la demi-finale</h3>
     ${top15.length ? `<div class="grid sm">${top15.map((c) => card(c, { out: R.done15 && !R.q15[c.id], meta: false, badge: R.q15[c.id] ? badge('✓') : isOut(c.id, R) ? badge('✗', 'x') : badge('…', 'wait') })).join('')}</div>` : '<p class="muted">Aucune.</p>'}`;
 }
 function myLocked(p, R) {
@@ -238,7 +238,7 @@ function directTab() {
   const outBlock = outs.length ? `<details class="outs"><summary>Éliminées (${outs.length})</summary><div class="grid sm">${outs.map((c) => fc(c, { out: true, meta: false })).join('')}</div></details>` : '';
   if (R.stage === 'avant') {
     const sorted = [...CANDIDATES].sort((a, b) => fansOf(b.id, list).length - fansOf(a.id, list).length || a.region.localeCompare(b.region, 'fr'));
-    return `<section><div class="sec-h"><h2>Les chouchous de la famille</h2><span class="muted small">Les 31 candidates, de la plus choisie à la moins choisie dans les top ${NB_DEMI}.</span></div>
+    return `<section><div class="sec-h"><h2>Les chouchous de la famille</h2><span class="muted small">Les 31 candidates, de la plus choisie à la moins choisie par la famille.</span></div>
       <div class="grid">${sorted.map((c) => fc(c, { badge: fansOf(c.id, list).length ? badge('♥ ' + fansOf(c.id, list).length) : '' })).join('')}</div></section>`;
   }
   if (R.stage === 'demi') {
@@ -258,7 +258,7 @@ function directTab() {
   const w = R.final[0] && BY_ID[R.final[0]];
   const rest = CANDIDATES.filter((c) => R.q5[c.id] && !R.final.includes(c.id));
   return `${w ? `<div class="winner">${photo(w)}<div style="display:grid;gap:6px">${ICON.crown}<h2>${esc(w.name)}</h2><p class="muted">Miss ${esc(w.region)}, ${w.age} ans, est élue Miss France 2027.</p>
-      <p class="small">${fansOf(w.id, list).length ? 'Dans le top 15 de : ' + fansOf(w.id, list).map((p) => esc(p.name)).join(', ') : "Personne dans la famille ne l'avait choisie !"}</p></div></div>` : ''}
+      <p class="small">${fansOf(w.id, list).length ? 'Choisie par : ' + fansOf(w.id, list).map((p) => esc(p.name)).join(', ') : "Personne dans la famille ne l'avait choisie !"}</p></div></div>` : ''}
     <section><div class="sec-h"><h2>Le classement officiel</h2></div><div class="slots">${R.final.map((cid, i) => slot(i, cid, null, '', 'À annoncer')).join('')}</div>
     ${rest.length ? `<div class="grid sm">${rest.map((c) => fc(c, { meta: false })).join('')}</div>` : ''}</section>${outBlock}`;
 }
@@ -287,7 +287,7 @@ function boardTab() {
 function progress(p) {
   const n15 = p.top15.length;
   const n5 = p.top5.filter(Boolean).length;
-  return n15 === NB_DEMI && n5 === NB_FINAL ? 'Pronos complets ✓' : `En cours : ${n15}/${NB_DEMI} et top ${n5}/${NB_FINAL}`;
+  return n15 === NB_CHOIX && n5 === NB_FINAL ? 'Pronos complets ✓' : `En cours : ${n15}/${NB_CHOIX} et top ${n5}/${NB_FINAL}`;
 }
 
 // ── Onglet : Régie ──────────────────────────────────────────
@@ -416,9 +416,9 @@ function pick(cid) {
     if (i >= 0) ch[`players/${me}/top5/${i}`] = null;
     write(store.update(ch));
   } else {
-    if (p.top15.length >= NB_DEMI) return toast(`Tu as déjà ${NB_DEMI} miss : retires-en une d'abord.`);
+    if (p.top15.length >= NB_CHOIX) return toast(`Tu as déjà ${NB_CHOIX} miss : retires-en une d'abord.`);
     write(store.set(`players/${me}/top15/${cid}`, true));
-    if (p.top15.length + 1 === NB_DEMI) toast(`Bravo, tes ${NB_DEMI} sont choisies ! Passe à ton top ${NB_FINAL}.`);
+    if (p.top15.length + 1 === NB_CHOIX) toast(`Bravo, tes ${NB_CHOIX} sont choisies ! Passe à ton top ${NB_FINAL}.`);
   }
 }
 function place(cid) {

@@ -16,13 +16,14 @@ export const FIREBASE_CONFIG = {
 };
 
 // Format de l'émission
-export const NB_DEMI = 15; // demi-finalistes
+export const NB_DEMI = 12; // demi-finalistes annoncées dans l'émission
+export const NB_CHOIX = 15; // miss choisies par chaque joueur pour la demi-finale
 export const NB_FINAL = 5; // finalistes (Miss France + 4 dauphines)
 export const SHOW_START = '2026-12-12T21:10:00+01:00'; // samedi, TF1
 
 // Barème
 export const POINTS = {
-  demi: 1, //    par demi-finaliste trouvée (sur tes 15)
+  demi: 1, //    par demi-finaliste trouvée parmi tes 15 choix
   finale: 3, //  par finaliste trouvée (sur ton top 5)
   missFrance: 10, // si tu as trouvé Miss France
   dauphine: 2, // par dauphine à la bonne place exacte

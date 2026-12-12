@@ -4,7 +4,7 @@ Une appli web pour jouer en famille pendant l'élection de **Miss France 2027**
 (samedi 12 décembre 2026, 21h10 sur TF1). Chacun l'utilise sur son téléphone.
 
 1. **Inscription** : chacun ouvre le lien et tape son prénom.
-2. **Pronos** : chacun choisit ses **15 demi-finalistes** parmi les 31 candidates (photo, région, âge),
+2. **Pronos** : chacun choisit **15 miss** pour la demi-finale parmi les 31 candidates (photo, région, âge),
    puis classe son **top 5** (Miss France et 4 dauphines).
 3. **En direct** : à chaque annonce, l'appli se met à jour sur tous les téléphones. Les miss éliminées
    passent en gris et on voit qui les avait choisies.
@@ -18,12 +18,12 @@ Avant ce moment, les pronos des autres restent secrets. On voit seulement qui a 
 
 | Ce que tu as trouvé | Points |
 |---|---|
-| Chaque demi-finaliste de tes 15 qui est qualifiée | +1 |
+| Chaque miss de tes 15 choix qualifiée parmi les 12 demi-finalistes | +1 |
 | Chaque miss de ton top 5 qui est finaliste | +3 |
 | Miss France | +10 |
 | Chaque dauphine à la bonne place exacte | +2 |
 
-Le maximum est de 48 points. Le barème se modifie dans `config.js`.
+Le maximum est de 45 points. Le barème se modifie dans `config.js`.
 
 ---
 
@@ -113,14 +113,14 @@ Une seule personne tient la régie, avec le code. Elle a un onglet **Régie** en
 
 1. **Demi-finalistes** : touche chaque miss au moment où Jean-Pierre Foucault l'appelle.
    La première touche verrouille tous les pronos. Une deuxième touche annule une erreur.
-   Après la 15e, touche **Valider les 15** : les 16 autres sont éliminées.
+   Après la 12e, touche **Valider les 12** : les 19 autres sont éliminées.
 2. **Finalistes** : même chose avec les 5 finalistes, puis **Valider les 5 finalistes**.
 3. **Verdict** : l'appli demande dans l'ordre la 4e, la 3e, la 2e puis la 1re dauphine, et enfin Miss France.
    Le bouton **Annuler la dernière annonce** corrige une erreur.
 4. Le podium de la famille s'affiche sur tous les téléphones.
 
 Si le format de l'émission change (par exemple un nombre de demi-finalistes différent),
-il se règle dans `config.js` (`NB_DEMI`, `NB_FINAL`).
+il se règle dans `config.js` (`NB_DEMI` : demi-finalistes de l'émission, `NB_CHOIX` : miss choisies par joueur, `NB_FINAL`).
 
 ## Après la soirée
 

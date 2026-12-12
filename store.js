@@ -1,6 +1,6 @@
 // Stockage partagé : Firebase Realtime Database si configuré,
 // sinon « mode démo » local (localStorage, synchronisé entre onglets).
-import { FIREBASE_CONFIG } from './config.js';
+import { FIREBASE_CONFIG } from './config.js?v=2';
 
 const ROOT = 'mf2027';
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
