@@ -51,20 +51,24 @@ function res() {
   else if (done5) stage = 'resultats';
   else if (done15) stage = 'finale';
   else if (locked) stage = 'demi';
-  const top5Locked = n5 > 0 || done5 || !!final[0]; // le top 5 reste modifiable jusqu'à la 1re finaliste
-  return { q15, q5, final, done15, done5, n15, n5, locked, top5Locked, stage };
+  const anyFinal = final.some(Boolean);
+  // Top 5 modifiable : jusqu'à la 1re finaliste, puis de nouveau (dans l'ordre des 5 finalistes) jusqu'à la 1re dauphine annoncée
+  const reorder = n5 === NB_FINAL && !anyFinal;
+  const top5Locked = anyFinal || (n5 > 0 && !reorder);
+  return { q15, q5, final, done15, done5, n15, n5, locked, reorder, top5Locked, stage };
 }
 function isOut(cid, R = res()) {
-  return (R.done15 && !R.q15[cid]) || (R.done5 && !R.q5[cid]);
+  return (R.done15 && !R.q15[cid]) || ((R.done5 || R.n5 === NB_FINAL) && !R.q5[cid]);
 }
 function players() {
   return Object.entries((S && S.players) || {})
     .filter(([, p]) => p && p.name)
-    .map(([id, p]) => ({ id, ...p, top15: on(p.top15).filter((c) => BY_ID[c]), top5: slots(p.top5) }));
+    .map(([id, p]) => ({ id, ...p, top15: on(p.top15).filter((c) => BY_ID[c]), top5: slots(p.top5), top5f: p.top5f ? slots(p.top5f) : null }));
 }
 function score(p, R = res()) {
   const demi = p.top15.filter((c) => R.q15[c]).length;
-  const fin = p.top5.filter((c) => c && R.q5[c]).length;
+  const base = p.top5f || p.top5; // top 5 figé à l'annonce des finalistes
+  const fin = base.filter((c) => c && R.q5[c]).length;
   const mf = !!(R.final[0] && p.top5[0] === R.final[0]);
   let dau = 0;
   for (let i = 1; i < NB_FINAL; i++) if (R.final[i] && p.top5[i] === R.final[i]) dau++;
@@ -72,7 +76,7 @@ function score(p, R = res()) {
   // points encore possibles
   let maybe = 0;
   if (!R.done15) maybe += Math.min(NB_DEMI - R.n15, p.top15.filter((c) => !R.q15[c]).length) * POINTS.demi;
-  if (!R.done5) maybe += Math.min(NB_FINAL - R.n5, p.top5.filter((c) => c && !R.q5[c] && !isOut(c, R)).length) * POINTS.finale;
+  if (!R.done5) maybe += Math.min(NB_FINAL - R.n5, base.filter((c) => c && !R.q5[c] && !isOut(c, R)).length) * POINTS.finale;
   p.top5.forEach((c, i) => {
     if (c && !R.final[i] && !isOut(c, R) && !R.final.includes(c)) maybe += i === 0 ? POINTS.missFrance : POINTS.dauphine;
   });
@@ -134,11 +138,11 @@ function banner() {
   let win = false;
   if (R.stage === 'avant') { t = 'Fais tes pronos !'; s = `<span id="countdown">${countdown()}</span> · samedi 21h10 sur TF1. Ils se verrouillent à l'annonce des demi-finalistes.`; }
   if (R.stage === 'demi') { t = `Annonce des ${NB_DEMI} demi-finalistes : ${R.n15}/${NB_DEMI}`; s = `Tes ${NB_CHOIX} choix sont verrouillés, mais tu peux encore changer ton top ${NB_FINAL} dans « Mes pronos ».`; }
-  if (R.stage === 'finale') { t = `Annonce des ${NB_FINAL} finalistes : ${R.n5}/${NB_FINAL}`; s = R.n5 ? `${NB_DEMI - NB_FINAL} miss vont encore quitter la scène.` : `Dernière chance pour changer ton top ${NB_FINAL} dans « Mes pronos » avant l'annonce des finalistes !`; }
+  if (R.stage === 'finale') { t = `Annonce des ${NB_FINAL} finalistes : ${R.n5}/${NB_FINAL}`; s = R.reorder ? `Refais ton classement des ${NB_FINAL} finalistes dans « Mes pronos » avant le verdict !` : R.n5 ? `${NB_DEMI - NB_FINAL} miss vont encore quitter la scène.` : `Dernière chance pour changer ton top ${NB_FINAL} dans « Mes pronos » avant l'annonce des finalistes !`; }
   if (R.stage === 'resultats') {
     const filled = R.final.filter(Boolean).length;
     t = filled ? `${RANKS[NB_FINAL - filled]} : ${esc(BY_ID[R.final[NB_FINAL - filled]].name)}` : 'Le verdict approche…';
-    s = 'Plus que quelques instants avant le couronnement.';
+    s = R.reorder ? `Dernière chance : refais ton classement des ${NB_FINAL} finalistes dans « Mes pronos » !` : 'Plus que quelques instants avant le couronnement.';
   }
   if (R.stage === 'fin') { const c = BY_ID[R.final[0]]; win = true; t = `Miss France 2027 : ${esc(c.name)}`; s = `Miss ${esc(c.region)}. Découvre le podium de la famille !`; }
   return `<div class="banner ${win ? 'win' : ''}"><div>${ICON.crown}<div><b>${t}</b><span class="muted">${s}</span></div></div></div>`;
@@ -226,11 +230,19 @@ function picksView(p, R, noSlots = false) {
     ${top15.length ? `<div class="grid sm">${top15.map((c) => card(c, { out: R.done15 && !R.q15[c.id], meta: false, badge: R.q15[c.id] ? badge('✓') : isOut(c.id, R) ? badge('✗', 'x') : badge('…', 'wait') })).join('')}</div>` : '<p class="muted">Aucune.</p>'}`;
 }
 function myLocked(p, R) {
-  if (R.top5Locked) return `<section><div class="sec-h"><h2>Mes pronos</h2><span class="muted small">Verrouillés depuis l'annonce des finalistes.</span></div>${picksView(p, R)}</section>`;
+  if (R.top5Locked) return `<section><div class="sec-h"><h2>Mes pronos</h2><span class="muted small">Verrouillés.</span></div>${picksView(p, R)}</section>`;
+  const rk = (i) => (i === 0 ? ICON.crown : i === 1 ? '1re' : i + 'e');
+  if (R.reorder) {
+    const fin = CANDIDATES.filter((c) => R.q5[c.id]);
+    return `<section><div class="sec-h"><h2>Ton classement des ${NB_FINAL} finalistes</h2><span class="muted small">Refais ton ordre avant le verdict : il compte pour Miss France (+${POINTS.missFrance}) et les dauphines (+${POINTS.dauphine}). Tes points de finalistes restent calculés sur ton top ${NB_FINAL} d'avant l'annonce. Touche une place pour la vider, puis touche une finaliste pour la placer.</span></div>
+      <div class="slots">${p.top5.map((cid, i) => slot(i, cid, 'unslot', cid && !R.q5[cid] ? '<span class="mark ko">éliminée</span>' : '')).join('')}</div>
+      <div class="row"><button class="btn ghost" type="button" data-act="clear5">Tout effacer et recommencer</button></div>
+      <div class="grid sm">${fin.map((c) => { const i = p.top5.indexOf(c.id); return card(c, { act: 'place', sel: i >= 0, dim: i >= 0, meta: false, badge: i >= 0 ? badge(rk(i), 'l') : '' }); }).join('')}</div></section>
+      <section><div class="sec-h"><h2>Mes points</h2></div>${picksView(p, R, true)}</section>`;
+  }
   // Top 5 encore modifiable, parmi les miss toujours en course
   const elig = CANDIDATES.filter((c) => !isOut(c.id, R))
     .sort((a, b) => (R.q15[b.id] ? 1 : 0) - (R.q15[a.id] ? 1 : 0) || a.region.localeCompare(b.region, 'fr'));
-  const rk = (i) => (i === 0 ? ICON.crown : i === 1 ? '1re' : i + 'e');
   return `<section><div class="sec-h"><h2>Change ton top ${NB_FINAL}</h2><span class="muted small">Tes ${NB_CHOIX} choix sont verrouillés, mais ton top ${NB_FINAL} reste modifiable jusqu'à l'annonce de la première finaliste. Touche une place pour la vider, puis touche une miss pour la placer.</span></div>
     <div class="slots">${p.top5.map((cid, i) => slot(i, cid, 'unslot', cid && isOut(cid, R) ? '<span class="mark ko">éliminée</span>' : '')).join('')}</div>
     <div class="grid sm">${elig.map((c) => { const i = p.top5.indexOf(c.id); return card(c, { act: 'place', sel: i >= 0, dim: i >= 0, meta: false, badge: (i >= 0 ? badge(rk(i), 'l') : '') + (R.q15[c.id] ? badge('✓') : badge('…', 'wait')) }); }).join('')}</div>
@@ -325,7 +337,7 @@ function regieTab() {
     const next = order.find((i) => !R.final[i]);
     const left = CANDIDATES.filter((c) => R.q5[c.id] && !R.final.includes(c.id));
     html = `<section><div class="sec-h"><h2>${next === undefined ? 'Résultats complets' : next === 0 ? 'Qui est Miss France 2027 ?' : `Qui est la ${RANKS[next]} ?`}</h2>
-      <span class="muted small">Les dauphines sont annoncées de la 4e à la 1re, puis Miss France.</span></div>
+      <span class="muted small">Les dauphines sont annoncées de la 4e à la 1re, puis Miss France. La première annonce verrouille les classements de tout le monde.</span></div>
       ${next !== undefined ? `<div class="grid sm">${left.map((c) => card(c, { act: 'r-final', meta: false })).join('')}</div>` : ''}
       <div class="slots">${R.final.map((cid, i) => slot(i, cid, null, '', 'À annoncer')).join('')}</div>
       <div class="row">${R.final.some(Boolean) ? '<button class="btn ghost" type="button" data-act="r-final-undo">Annuler la dernière annonce</button>' : '<button class="btn ghost" type="button" data-act="r-undo5">Retour aux finalistes</button>'}</div></section>`;
@@ -433,18 +445,29 @@ function pick(cid) {
 }
 function place(cid) {
   const R = res();
-  if (R.top5Locked) return toast('Le top 5 est verrouillé : les finalistes sont annoncées.');
+  if (R.top5Locked) return toast('Le top 5 est verrouillé.');
+  if (R.reorder && !R.q5[cid]) return toast(`Choisis parmi les ${NB_FINAL} finalistes.`);
   if (R.locked && isOut(cid, R)) return toast('Cette miss est éliminée.');
   const p = players().find((x) => x.id === me);
   const i = p.top5.indexOf(cid);
-  if (i >= 0) return write(store.set(`players/${me}/top5/${i}`, null));
+  if (i >= 0) return top5Write(p, { [`players/${me}/top5/${i}`]: null });
   const free = p.top5.indexOf(null);
   if (free < 0) return toast('Top 5 complet : touche une place pour la libérer.');
-  write(store.set(`players/${me}/top5/${free}`, cid));
+  top5Write(p, { [`players/${me}/top5/${free}`]: cid });
+}
+// Pendant le reclassement des finalistes, on garde une copie du top 5 d'avant (pour les points de finalistes).
+function top5Write(p, changes) {
+  if (res().reorder && !p.top5f) {
+    const snap = { snap: true };
+    p.top5.forEach((c, i) => { if (c) snap[i] = c; });
+    changes[`players/${me}/top5f`] = snap;
+  }
+  write(store.update(changes));
 }
 function unslot(i) {
-  if (res().top5Locked) return toast('Le top 5 est verrouillé : les finalistes sont annoncées.');
-  write(store.set(`players/${me}/top5/${i}`, null));
+  if (res().top5Locked) return toast('Le top 5 est verrouillé.');
+  const p = players().find((x) => x.id === me);
+  top5Write(p, { [`players/${me}/top5/${i}`]: null });
 }
 
 function nextOrder(m) { return Math.max(0, ...on(m).map((k) => Number(m[k]) || 0)) + 1; }
@@ -514,6 +537,7 @@ document.addEventListener('click', (e) => {
   if (act === 'pick') return pick(id);
   if (act === 'place') return place(id);
   if (act === 'unslot') return unslot(Number(id));
+  if (act === 'clear5') { if (res().top5Locked) return; const p = players().find((x) => x.id === me); return top5Write(p, { [`players/${me}/top5`]: null }); }
   if (regieActs[act]) { if (!ui.regie) return; regieActs[act](id); }
 });
 document.addEventListener('input', (e) => { if (e.target.id) ui.drafts[e.target.id] = e.target.value; });
