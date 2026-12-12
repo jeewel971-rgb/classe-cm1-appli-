@@ -51,7 +51,8 @@ function res() {
   else if (done5) stage = 'resultats';
   else if (done15) stage = 'finale';
   else if (locked) stage = 'demi';
-  return { q15, q5, final, done15, done5, n15, n5, locked, stage };
+  const top5Locked = n5 > 0 || done5 || !!final[0]; // le top 5 reste modifiable jusqu'à la 1re finaliste
+  return { q15, q5, final, done15, done5, n15, n5, locked, top5Locked, stage };
 }
 function isOut(cid, R = res()) {
   return (R.done15 && !R.q15[cid]) || (R.done5 && !R.q5[cid]);
@@ -132,8 +133,8 @@ function banner() {
   let s = '';
   let win = false;
   if (R.stage === 'avant') { t = 'Fais tes pronos !'; s = `<span id="countdown">${countdown()}</span> · samedi 21h10 sur TF1. Ils se verrouillent à l'annonce des demi-finalistes.`; }
-  if (R.stage === 'demi') { t = `Annonce des ${NB_DEMI} demi-finalistes : ${R.n15}/${NB_DEMI}`; s = 'Les pronos sont verrouillés. Croisez les doigts !'; }
-  if (R.stage === 'finale') { t = `Annonce des ${NB_FINAL} finalistes : ${R.n5}/${NB_FINAL}`; s = `${NB_DEMI - NB_FINAL} miss vont encore quitter la scène.`; }
+  if (R.stage === 'demi') { t = `Annonce des ${NB_DEMI} demi-finalistes : ${R.n15}/${NB_DEMI}`; s = `Tes ${NB_CHOIX} choix sont verrouillés, mais tu peux encore changer ton top ${NB_FINAL} dans « Mes pronos ».`; }
+  if (R.stage === 'finale') { t = `Annonce des ${NB_FINAL} finalistes : ${R.n5}/${NB_FINAL}`; s = R.n5 ? `${NB_DEMI - NB_FINAL} miss vont encore quitter la scène.` : `Dernière chance pour changer ton top ${NB_FINAL} dans « Mes pronos » avant l'annonce des finalistes !`; }
   if (R.stage === 'resultats') {
     const filled = R.final.filter(Boolean).length;
     t = filled ? `${RANKS[NB_FINAL - filled]} : ${esc(BY_ID[R.final[NB_FINAL - filled]].name)}` : 'Le verdict approche…';
@@ -208,7 +209,7 @@ function slot(i, cid, act, mark = '', empty = 'Pas de choix') {
     ? `<button type="button" class="${cls}" data-act="${act}" data-id="${i}"><span class="rk">${RANKS[i]}</span>${inner}</button>`
     : `<div class="${cls}"><span class="rk">${RANKS[i]}</span>${inner}</div>`;
 }
-function picksView(p, R) {
+function picksView(p, R, noSlots = false) {
   const s = score(p, R);
   const marks = p.top5.map((cid, i) => {
     if (!cid) return '';
@@ -220,12 +221,21 @@ function picksView(p, R) {
   const top15 = p.top15.map((id) => BY_ID[id]).sort((a, b) => a.region.localeCompare(b.region, 'fr'));
   return `<div class="panel"><div class="row" style="justify-content:space-between"><b style="font-family:var(--serif);font-size:30px">${s.total} pts</b><span class="muted small">encore ${s.max - s.total} pts possibles</span></div>
     <span class="muted small">Demi-finalistes trouvées : ${s.demi}/${NB_DEMI} · Finalistes : ${s.fin}/${NB_FINAL} · Miss France : ${s.mf ? 'oui !' : R.final[0] ? 'non' : 'en attente'} · Dauphines exactes : ${s.dau}</span></div>
-    <div class="slots">${p.top5.map((cid, i) => slot(i, cid, null, marks[i])).join('')}</div>
+    ${noSlots ? '' : `<div class="slots">${p.top5.map((cid, i) => slot(i, cid, null, marks[i])).join('')}</div>`}
     <h3 style="font-size:22px">Les ${NB_CHOIX} miss choisies pour la demi-finale</h3>
     ${top15.length ? `<div class="grid sm">${top15.map((c) => card(c, { out: R.done15 && !R.q15[c.id], meta: false, badge: R.q15[c.id] ? badge('✓') : isOut(c.id, R) ? badge('✗', 'x') : badge('…', 'wait') })).join('')}</div>` : '<p class="muted">Aucune.</p>'}`;
 }
 function myLocked(p, R) {
-  return `<section><div class="sec-h"><h2>Mes pronos</h2><span class="muted small">Verrouillés depuis le début des annonces.</span></div>${picksView(p, R)}</section>`;
+  if (R.top5Locked) return `<section><div class="sec-h"><h2>Mes pronos</h2><span class="muted small">Verrouillés depuis l'annonce des finalistes.</span></div>${picksView(p, R)}</section>`;
+  // Top 5 encore modifiable, parmi les miss toujours en course
+  const elig = CANDIDATES.filter((c) => !isOut(c.id, R))
+    .sort((a, b) => (R.q15[b.id] ? 1 : 0) - (R.q15[a.id] ? 1 : 0) || a.region.localeCompare(b.region, 'fr'));
+  const rk = (i) => (i === 0 ? ICON.crown : i === 1 ? '1re' : i + 'e');
+  return `<section><div class="sec-h"><h2>Change ton top ${NB_FINAL}</h2><span class="muted small">Tes ${NB_CHOIX} choix sont verrouillés, mais ton top ${NB_FINAL} reste modifiable jusqu'à l'annonce de la première finaliste. Touche une place pour la vider, puis touche une miss pour la placer.</span></div>
+    <div class="slots">${p.top5.map((cid, i) => slot(i, cid, 'unslot', cid && isOut(cid, R) ? '<span class="mark ko">éliminée</span>' : '')).join('')}</div>
+    <div class="grid sm">${elig.map((c) => { const i = p.top5.indexOf(c.id); return card(c, { act: 'place', sel: i >= 0, dim: i >= 0, meta: false, badge: (i >= 0 ? badge(rk(i), 'l') : '') + (R.q15[c.id] ? badge('✓') : badge('…', 'wait')) }); }).join('')}</div>
+    <p class="muted small">✓ = qualifiée pour la demi-finale · … = pas encore annoncée</p></section>
+    <section><div class="sec-h"><h2>Mes points</h2></div>${picksView(p, R, true)}</section>`;
 }
 
 // ── Onglet : En direct ──────────────────────────────────────
@@ -306,7 +316,7 @@ function regieTab() {
       <div class="sticky-cta"><button class="btn gold" type="button" data-act="r-done15" ${R.n15 === NB_DEMI ? '' : 'disabled'}>Valider les ${NB_DEMI} (les autres sont éliminées)</button></div></section>`;
   } else if (!R.done5) {
     const q = CANDIDATES.filter((c) => R.q15[c.id]);
-    html = `<section><div class="sec-h"><h2>Finalistes : ${R.n5}/${NB_FINAL}</h2><span class="muted small">Touche chaque finaliste annoncée.</span></div>
+    html = `<section><div class="sec-h"><h2>Finalistes : ${R.n5}/${NB_FINAL}</h2><span class="muted small">Touche chaque finaliste annoncée. La première touche verrouille le top 5 de tout le monde.</span></div>
       <div class="grid sm">${q.map((c) => card(c, { act: 'r-q5', sel: !!R.q5[c.id], meta: false, badge: R.q5[c.id] ? badge(R.q5[c.id]) : '' })).join('')}</div>
       <div class="row"><button class="btn gold" type="button" data-act="r-done5" ${R.n5 === NB_FINAL ? '' : 'disabled'}>Valider les ${NB_FINAL} finalistes</button>
       <button class="btn ghost" type="button" data-act="r-undo15">Retour aux demi-finalistes</button></div></section>`;
@@ -423,7 +433,8 @@ function pick(cid) {
 }
 function place(cid) {
   const R = res();
-  if (R.locked) return toast('Les pronos sont verrouillés.');
+  if (R.top5Locked) return toast('Le top 5 est verrouillé : les finalistes sont annoncées.');
+  if (R.locked && isOut(cid, R)) return toast('Cette miss est éliminée.');
   const p = players().find((x) => x.id === me);
   const i = p.top5.indexOf(cid);
   if (i >= 0) return write(store.set(`players/${me}/top5/${i}`, null));
@@ -432,7 +443,7 @@ function place(cid) {
   write(store.set(`players/${me}/top5/${free}`, cid));
 }
 function unslot(i) {
-  if (res().locked) return toast('Les pronos sont verrouillés.');
+  if (res().top5Locked) return toast('Le top 5 est verrouillé : les finalistes sont annoncées.');
   write(store.set(`players/${me}/top5/${i}`, null));
 }
 
