@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Givreville, kit à imprimer</title>
+<meta name="claude:search" content="Kit à imprimer d’une enquête à rôles cachés pour une classe : guide du maître du jeu, fiches secrètes des huit maisons, cartes d’indices, chevalets, carnets d’enquête, bulletins et diplômes. Pages A4 illustrées d’un village enneigé, proche d’une murder party pour enfants.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;min-width:0}
+html{background:#d9e3ec}
+body{margin:0;font:10.6pt/1.42 Nunito,system-ui,sans-serif;color:#13233f;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,h4{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0;font-weight:800}
+p{margin:0}
+.page{width:210mm;height:297mm;padding:12mm 14mm;background:#fff;margin:0 auto 8mm;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:3.6mm;page-break-after:always;break-after:page}
+@media print{html{background:#fff}.page{margin:0}}
+.foot{position:absolute;left:14mm;right:14mm;bottom:6mm;display:flex;justify-content:space-between;font-size:8pt;color:#6a7c96}
+.kicker{font-weight:800;color:#4a5d7a;font-size:9.5pt}
+.secret{background:#13233f;color:#fff;border-radius:3mm;padding:2mm 4mm;font-weight:800;display:inline-block}
+.box{background:#e4f3fd;border-radius:3.5mm;padding:3.5mm 4.5mm}
+.box.w{background:#fff;border:.5mm solid #bcd6ea}
+.box h3{font-size:13pt;margin-bottom:1.4mm}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4.5mm}
+ul,ol{margin:0;padding-left:5mm}
+li{margin:.6mm 0}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:1.4mm 2mm;border-bottom:.3mm solid #bcd6ea;vertical-align:top}
+th{font-size:8.5pt;color:#4a5d7a}
+.n{font-family:'Baloo 2';font-weight:800;white-space:nowrap}
+.sw{display:inline-block;width:3.2mm;height:3.2mm;border-radius:.8mm;vertical-align:-.4mm;margin-right:1.2mm;border:.2mm solid #0004}
+.bar{display:grid;grid-template-columns:34mm minmax(0,1fr) 16mm;gap:3mm;align-items:center;margin:1.3mm 0}
+.bar i{display:block;height:6mm;border-radius:1.5mm;background:#3b7fd9}
+.bar b{font-family:'Baloo 2'}
+.say{font-weight:800}
+.step{display:grid;grid-template-columns:7mm minmax(0,1fr);gap:2mm;margin:1.3mm 0}
+.step span.c{width:6mm;height:6mm;border-radius:50%;background:#cbe7fa;display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;font-size:9.5pt}
+/* couverture */
+.cover h1{font-size:40pt}
+.cover .art{border-radius:4mm;overflow:hidden}.cover .art svg{width:100%;height:76mm}
+.facts{display:flex;flex-wrap:wrap;gap:2mm}.facts span{background:#13233f;color:#fff;border-radius:99px;padding:1mm 4mm;font-weight:800;font-size:10pt}
+/* chevalets */
+.tent{height:135mm;display:grid;grid-template-rows:1fr 1fr;border:.3mm dashed #9fb3c8;border-radius:2mm}
+.tent+.tent{margin-top:auto}
+.face{display:grid;grid-template-columns:46mm minmax(0,1fr);align-items:center;gap:6mm;padding:5mm 9mm;position:relative}
+.face.up{transform:rotate(180deg)}
+.face:first-child{border-bottom:.3mm dashed #9fb3c8}
+.face .num{width:44mm;height:44mm;border-radius:50%;display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;font-size:72pt;line-height:1;color:#13233f;border:2.2mm solid #13233f}
+.face h2{font-size:30pt}
+.face p{font-size:13pt;margin-top:1.5mm}
+.face .at{display:flex;flex-wrap:wrap;gap:2mm 5mm;margin-top:3mm;font-weight:800;font-size:11.5pt}
+.fold{position:absolute;right:3mm;bottom:1mm;font-size:7.5pt;color:#8195ad}
+/* fiches */
+.head{display:grid;grid-template-columns:24mm minmax(0,1fr);gap:5mm;align-items:center}
+.head .num{width:24mm;height:24mm;border-radius:50%;border:1.6mm solid #13233f;display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;font-size:34pt}
+.head h1{font-size:28pt}
+.attrs{display:flex;flex-wrap:wrap;gap:2mm}.attrs span{background:#e4f3fd;border-radius:99px;padding:.8mm 3.5mm;font-weight:800;font-size:9.5pt}
+.role{border:.7mm solid #13233f;border-radius:3.5mm;padding:3.5mm 4.5mm;display:grid;gap:1.2mm}
+.role h2{font-size:21pt}
+.lbl{font-weight:800;font-size:9pt;color:#4a5d7a;display:block;margin-bottom:.6mm}
+.cut{margin-top:auto;border-top:.4mm dashed #8195ad;padding-top:3mm;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5mm}
+.cut small{display:block;font-size:8pt;color:#6a7c96}
+.rc{border:.7mm solid #13233f;border-radius:3mm;padding:3mm 5mm;display:flex;align-items:center;gap:4mm}
+.rc b{font-family:'Baloo 2';font-size:17pt}
+/* enveloppes */
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:62mm;gap:0;border:.3mm dashed #9fb3c8;margin-top:1mm}
+.card{border:.3mm dashed #9fb3c8;display:grid;grid-template-rows:12mm 25mm 25mm;font-size:9.7pt}
+.card .lab{display:flex;align-items:center;justify-content:space-between;padding:0 4mm;background:#e4f3fd;font-weight:800}
+.card .lab b{font-family:'Baloo 2';font-size:14pt}
+.card .txt{padding:2.4mm 4mm;line-height:1.33}
+.card .flap{border-top:.3mm dashed #8195ad;display:grid;place-items:center;color:#8195ad;font-size:8pt}
+/* carnet */
+.grid td,.grid th{border:.3mm solid #bcd6ea}
+.grid td{height:11.5mm}
+.lines div{border-bottom:.3mm solid #bcd6ea;height:8.5mm}
+/* bonus, bulletins, diplômes */
+.bon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:118mm;border:.3mm dashed #9fb3c8}
+.bon>div{border:.3mm dashed #9fb3c8;padding:8mm;display:grid;align-content:center;gap:4mm;text-align:center}
+.bon .L{font-family:'Baloo 2';font-weight:800;font-size:64pt;line-height:.9}
+.bon p{font-size:14pt;font-weight:700}
+.bul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:124mm;border:.3mm dashed #9fb3c8}
+.bul>div{border:.3mm dashed #9fb3c8;padding:6mm;display:grid;gap:3mm;align-content:start}
+.blank{display:inline-block;border-bottom:.3mm solid #13233f;min-width:16mm}
+.ck{display:grid;grid-template-columns:4.5mm minmax(0,1fr);gap:2mm;align-items:start;margin:1.2mm 0}
+.ck i,.bx{width:4mm;height:4mm;border:.4mm solid #13233f;border-radius:.8mm;margin-top:.6mm;display:inline-block}
+.dip{height:131mm;border:1.5mm solid #13233f;border-radius:5mm;padding:7mm 9mm;display:grid;grid-template-columns:74mm minmax(0,1fr);gap:7mm;align-items:center}
+.dip+.dip{margin-top:auto}
+.dip h2{font-size:27pt}
+.dip .line{border-bottom:.4mm solid #13233f;height:10mm}
+</style>
+</head>
+<body>
+<div id="kit"></div>
+<script src="data.js"></script>
+<script src="dessin.js"></script>
+<script>
+{
+const D = window.GV, W = window.GVdraw;
+const APP = window.GV_APP_URL || '';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr = s => esc(s).replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ');
+const M = n => D.maisons[n - 1];
+const FARF = D.maisons.filter(m => m.role === 'farfadet');
+let pg = 0;
+const page = (body, cls = '', foot = '') => `<section class="page ${cls}">${body}<div class="foot"><span>${fr(D.titre)}${foot ? ' · ' + foot : ''}</span><span>page ${++pg}</span></div></section>`;
+const col = c => `<span class="sw" style="background:${D.couleurs[c]}"></span>écharpe ${c}`;
+const attrs = m => `<span>Quartier ${m.quartier}</span><span>${fr(m.animal)} ${fr(m.nomAnimal)}</span><span>${col(m.echarpe)}</span>`;
+
+/* ---------- 1. couverture ---------- */
+const printList = [
+  ['2 à 5', 'Guide du Maire (pour vous seul !)', '1'],
+  ['6 à 9', 'Chevalets des 8 maisons', '1, à plier'],
+  ['10 à 17', 'Fiches secrètes des maisons', '1'],
+  ['18 à 20', 'Enveloppes d’indices, jours 1 à 3', '1, à découper'],
+  ['21', 'Carnet d’enquête', '8 copies'],
+  ['22', 'Cartes bonus des énigmes', '1, à découper'],
+  ['23', 'Bulletins du Grand Conseil', '2 copies, à découper'],
+  ['24', 'Diplômes de détective', '4 copies']
+];
+let html = page(`<div class="cover" style="display:grid;gap:5mm">
+  <p class="kicker">Kit du Maire à imprimer</p><h1>${fr(D.titre)}</h1>
+  <p style="font-size:14pt">${fr(D.sousTitre)} : un village d’hiver, une étoile volée, deux maisons de Farfadets cachés parmi les élèves.</p>
+  <div class="facts"><span>24 élèves</span><span>8 maisons de 3</span><span>environ 1 heure</span><span>dès 9 ans</span></div>
+  <div class="art">${W.village({ night: false, star: true, fit: 'xMidYMax slice' })}</div></div>
+  <div class="cols"><div class="box"><h3>Ce qu’il faut imprimer</h3><table><thead><tr><th style="width:15mm">Pages</th><th>Quoi</th><th style="width:27mm">Combien</th></tr></thead><tbody>
+  ${printList.map(r => `<tr><td class="n">${r[0]}</td><td>${fr(r[1])}</td><td>${fr(r[2])}</td></tr>`).join('')}</tbody></table></div>
+  <div class="box"><h3>Le matériel en plus</h3><ul><li>8 ardoises et 8 feutres (un par maison)</li><li>24 petites enveloppes, ou simplement des cartes pliées</li><li>Ciseaux, et un peu de scotch pour les chevalets</li><li>L’ordinateur relié au vidéoprojecteur, avec l’appli Givreville</li></ul>
+  ${APP ? `<p style="margin-top:2mm"><b>L’appli :</b> <span style="word-break:break-all">${esc(APP)}</span></p>` : ''}</div></div>`, 'cover', 'Kit du Maire');
+
+/* ---------- 2. guide : préparer ---------- */
+const plan = [['Histoire et règles', 10, 'Le Maire raconte, projette les règles, puis chaque maison lit sa fiche (3 min).'], ['Jour 1', 15, 'Nuit (2 min), puis indice, enveloppes, enquête, Conseil et vote.'], ['Jour 2', 15, 'Même déroulé.'], ['Jour 3', 15, 'Même déroulé.'], ['Grand Conseil', 10, 'Bulletins, dépouillement, révélation de la vérité, flocons.']];
+const tot = plan.reduce((a, p) => a + p[1], 0);
+html += page(`<p class="kicker">Guide du Maire</p><h2 style="font-size:24pt">Le jeu en bref</h2>
+  <p>La classe incarne les 8 maisons d’un village d’hiver. Cette nuit, l’Étoile de Givre a été volée par deux maisons de <b>Farfadets du Dégel</b> déguisés en habitants. Chaque « jour », les élèves découvrent un nouvel indice au tableau, lisent leur enveloppe secrète, enquêtent d’une maison à l’autre, débattent au Conseil, puis votent : la maison la plus soupçonnée révèle son rôle. Chaque « nuit », comme au loup-garou, certaines maisons se réveillent en secret. <b>Vous êtes le Maire</b> : vous menez la partie au tableau avec l’appli, vous lancez des énigmes et vous relancez l’enquête quand elle s’essouffle. <b>Personne n’est éliminé.</b></p>
+  <div class="cols"><div class="box"><h3>La veille (30 min environ)</h3><ul>
+    <li>Imprimez (voir page 1). Découpez les enveloppes, les cartes bonus et les bulletins.</li>
+    <li>Pliez chaque enveloppe : le rabat du bas remonte sur le texte, l’étiquette reste visible. Faites 3 paquets (jours 1, 2, 3), rangés de la maison 1 à 8.</li>
+    <li>Formez 8 maisons de 3 élèves en mélangeant bons lecteurs et lecteurs plus fragiles.</li>
+    <li>Pour les 2 maisons Farfadets (<b>n°4 La Poste</b> et <b>n°6 L’Atelier de jouets</b>), choisissez des élèves qui savent garder un secret et aiment jouer la comédie.</li>
+    <li>Moins de 24 élèves : une ou deux maisons de 2 (plutôt des maisons villageoises). Plus de 24 : quelques maisons de 4.</li></ul></div>
+  <div class="box"><h3>Le jour J, avant de commencer</h3><ul>
+    <li>Disposez 8 îlots de 3 tables, chacun avec son chevalet bien visible.</li>
+    <li>Sur chaque îlot : la fiche secrète retournée, un carnet d’enquête, une ardoise et un feutre.</li>
+    <li>Ouvrez l’appli sur l’ordinateur relié au vidéoprojecteur. Montez le son : le minuteur sonne à la fin.</li>
+    <li>Gardez la page 4 (la solution) près de vous, à l’abri des regards.</li>
+    <li>Une clochette ou un petit instrument pour annoncer la nuit, c’est un plus !</li></ul></div></div>
+  <h3 style="font-size:15pt">Le déroulé : environ ${tot} minutes</h3>
+  <div>${plan.map(p => `<div class="bar"><b>${fr(p[0])}</b><span><i style="width:${(p[1] / 15 * 100).toFixed(0)}%"></i></span><span class="n">${p[1]} min</span></div><p style="margin:-.6mm 0 1.6mm 37mm;font-size:9.5pt;color:#4a5d7a">${fr(p[2])}</p>`).join('')}</div>
+  <div class="box w"><b>Vendredi, par exemple :</b> 8 h 40 → 9 h 45, juste avant la récréation de 9 h 50. Si ça déborde, la récré tombe très bien entre deux jours : arrêtez-vous après un vote et reprenez par la nuit suivante. L’appli garde la partie en mémoire.</div>`, '', 'Guide du Maire');
+
+/* ---------- 3. guide : mener la partie ---------- */
+html += page(`<p class="kicker">Guide du Maire</p><h2 style="font-size:24pt">Mener la partie</h2>
+  <div class="cols"><div class="box"><h3>La nuit (2 min) : ce que vous dites</h3>
+    ${D.nuit.map((s, i) => `<div class="step"><span class="c">${i + 1}</span><div><span class="say">« ${fr(s.dire)} »</span>${s.fin ? `<br>Puis : « ${fr(s.fin)} »` : ''}<br><span style="color:#4a5d7a">${fr(s.mj)}</span></div></div>`).join('')}
+    <p style="margin-top:1.5mm;font-size:9.5pt">Pour la Chouette : pouce en bas <b>uniquement</b> pour les maisons n°4 et n°6.</p></div>
+  <div style="display:grid;gap:4.5mm;align-content:start"><div class="box"><h3>Le jour (13 min)</h3>
+    ${D.phases.map((p, i) => `<div class="step"><span class="c">${i + 1}</span><div><b>${fr(p.titre)}</b>${p.duree ? ` · ${p.duree / 60} min` : ''}<br>${fr(p.consigne)}</div></div>`).join('')}</div>
+  <div class="box"><h3>Les règles à connaître</h3><ul>
+    <li><b>Gel :</b> ${fr(D.gel)} Si le Gardien a protégé la maison visée, personne n’est gelé.</li>
+    <li><b>Vote :</b> chaque maison écrit un numéro sur son ardoise et la lève au signal. Égalité : on revote entre les ex aequo. Encore égalité : personne n’est révélé.</li>
+    <li><b>Révélation :</b> touchez la maison la plus votée dans l’appli : son rôle s’affiche. Les rôles sont aussi au bas des fiches (facultatif).</li>
+    <li><b>Démasqués :</b> ils ne se réveillent plus la nuit mais continuent à jouer… et peuvent encore mentir.</li></ul></div></div></div>`, '', 'Guide du Maire');
+html += page(`<p class="kicker">Guide du Maire</p><h2 style="font-size:24pt">La fin du jeu et l’animation</h2>
+  <div class="cols"><div class="box"><h3>La fin : le Grand Conseil (10 min)</h3>
+    <p>Après le jour 3, ou dès que les deux maisons Farfadets sont démasquées :</p><ul>
+    <li>Chaque maison remplit un bulletin : les 2 maisons Farfadets, la cachette de l’Étoile, et pourquoi.</li>
+    <li>Si une maison Farfadet est encore cachée, la plus accusée sur les bulletins retourne sa carte.</li>
+    <li>Cliquez sur « Découvrir la vérité » et racontez l’histoire étape par étape.</li>
+    <li>Comptez les flocons : ${D.flocons.map(f => fr(f)).join(' ')}</li></ul></div>
+  <div class="box"><h3>Animer au tableau</h3><ul>
+    <li><b>Énigmes du Maire</b> (menu Énigme) : quand une phase traîne ou qu’une maison décroche. La première maison qui montre la bonne réponse sur son ardoise reçoit, en secret, une carte bonus.</li>
+    <li><b>Coups de pouce</b> (menu) : à projeter si la classe tourne en rond.</li>
+    <li><b>Messagers :</b> un seul élève par maison se déplace pendant l’enquête. Changez de messager chaque jour.</li>
+    <li><b>Jouez le Maire :</b> grosse voix, lumière éteinte la nuit, suspense avant chaque révélation.</li>
+    <li><b>Raccourcis :</b> flèche droite ou télécommande = étape suivante ; barre d’espace = minuteur.</li></ul></div></div>
+  <div class="box w"><h3>Les énigmes du Maire et leurs réponses</h3>${D.enigmes.map((e, i) => `<p style="margin:1.2mm 0"><b>${i + 1}. ${fr(e.titre)} :</b> ${fr(e.q)} <b>Réponse : ${fr(e.r)}</b></p>`).join('')}</div>
+  <div class="box"><h3>Les cartes bonus</h3>${D.bonus.map(b => `<p style="margin:1mm 0"><b>${b.lettre}, ${fr(b.titre.toLowerCase())} :</b> ${fr(b.texte)}</p>`).join('')}
+    <p style="margin-top:1.5mm;font-size:9.5pt;color:#4a5d7a">Ce qu’elles désignent : A, l’Atelier (n°6). B, la maison n°1 ou n°4. C, la Poste ou la Bibliothèque. D confirme que les Farfadets vivent au Nord. Si une maison Farfadet gagne une énigme, elle reçoit quand même sa carte… et devra la cacher !</p></div>`, '', 'Guide du Maire');
+
+/* ---------- 4. guide : solution ---------- */
+const roleName = m => D.roles[m.role].nom;
+html += page(`<div style="display:flex;justify-content:space-between;align-items:center"><div><p class="kicker">Guide du Maire</p><h2 style="font-size:24pt">La solution</h2></div><span class="secret">À garder secret !</span></div>
+  <div class="box"><h3>Les rôles</h3><table><tbody>
+    ${[0, 1, 2, 3].map(r => `<tr>${[r, r + 4].map(i => { const m = D.maisons[i]; return `<td class="n" style="width:7mm">${m.n}</td><td>${fr(m.nom)} <span style="color:#4a5d7a">(${fr(m.famille)})</span></td><td>${m.role === 'farfadet' ? '<b style="color:#b52626">Farfadets</b>' : fr(roleName(m))}</td>`; }).join('')}</tr>`).join('')}</tbody></table>
+    <p style="margin-top:2mm"><b>Cachette :</b> l’Étoile est à la Poste, dans un colis « Ne pas ouvrir avant le printemps ».</p></div>
+  <div class="box"><h3>Ce qui s’est vraiment passé</h3>${D.verite.map(v => `<p style="margin:.9mm 0"><b>${fr(v.h)} :</b> ${fr(v.t)}</p>`).join('')}</div>
+  <div class="box w"><h3>Ce que prouvent les indices du tableau</h3>${D.indices.map(c => `<p style="margin:1mm 0"><b>Jour ${c.jour}, ${fr(c.titre.toLowerCase())} :</b> ${fr(c.mj)}</p>`).join('')}
+    <p style="margin-top:1.5mm"><b>Les fausses pistes :</b> les Camomille (n°8) étaient vraiment dehors à minuit, pour cueillir des roses des neiges ; les Marteau (n°3) portent des écharpes rouges et ont perdu la clé de la mairie ; les Grimoire (n°2) cachent le plan du beffroi.</p></div>
+  <div class="box" style="padding-block:3mm"><h3>Le raisonnement attendu</h3><p>Poils de chat gris : la maison n°6 ou n°8. Laine rouge : la n°3 ou la n°4. Repartis tous ensemble vers le Nord : les deux maisons habitent au Nord. Seules la <b>n°4 (La Poste)</b> et la <b>n°6 (L’Atelier de jouets)</b> expliquent les trois indices à la fois. Les enveloppes, les énigmes et la Chouette aident à y arriver plus vite.</p></div>`, '', 'Guide du Maire, solution');
+
+/* ---------- 5-8. chevalets ---------- */
+const face = (m, up) => `<div class="face${up ? ' up' : ''}"><div class="num" style="border-color:${D.couleurs[m.echarpe]}">${m.n}</div><div><h2>${fr(m.nom)}</h2><p>La famille ${fr(m.famille)}, ${fr(m.metier.toLowerCase())}</p><div class="at">${attrs(m).replace(/<span>/g, '<span>')}</div></div>${up ? '' : '<span class="fold">plier sur les pointillés</span>'}</div>`;
+for (let i = 0; i < 8; i += 2) html += page([M(i + 1), M(i + 2)].map(m => `<div class="tent">${face(m, true)}${face(m, false)}</div>`).join(''), '', 'Chevalets');
+
+/* ---------- 9-16. fiches ---------- */
+D.maisons.forEach(m => {
+  const R = D.roles[m.role], f = m.role === 'farfadet', comp = f ? M(m.complice) : null;
+  const alibiNote = f ? 'C’est un mensonge ! Défendez-le avec aplomb.' : m.alibiVrai ? 'C’est la vérité.' : 'Attention : c’est faux ! Lisez votre secret.';
+  const body = f
+    ? `<div class="box"><span class="lbl">Ce qui s’est vraiment passé cette nuit</span>${fr(m.verite)}</div>
+       <div class="cols"><div class="box"><span class="lbl">Vos complices</span><b>Maison n°${comp.n}, ${fr(comp.nom)}</b> (la famille ${fr(comp.famille)}). Ne le dites à personne !</div>
+       <div class="box"><span class="lbl">La cachette de l’Étoile</span>À la Poste, dans un colis marqué « Ne pas ouvrir avant le printemps ».</div></div>`
+    : `<div class="box"><span class="lbl">Votre petit secret</span>${fr(m.secret)}</div>`;
+  html += page(`<div class="head"><div class="num">${m.n}</div><div><p class="kicker">Fiche secrète : ne la montrez à personne !</p><h1>${fr(m.nom)}</h1><p style="font-size:12pt">La famille ${fr(m.famille)}, ${fr(m.metier.toLowerCase())}</p></div></div>
+    <div class="attrs">${attrs(m)}</div>
+    <div class="role"><span class="lbl">Votre rôle secret</span><h2>${fr(f ? 'Vous êtes des ' + R.nom + ' !' : R.nom)}</h2><p>${fr(R.pouvoir)}</p><p><b>Votre but :</b> ${fr(R.but)}${f ? ' Le jour, vous avez le droit de mentir.' : ''}</p></div>
+    <div class="box"><span class="lbl">Votre personnage</span>${fr(m.perso)}</div>
+    <div class="box"><span class="lbl">Ce que vous racontez si on vous demande ce que vous faisiez à minuit</span>« ${fr(m.alibi)} » <b>${fr(alibiNote)}</b></div>
+    ${body}
+    <div class="box w"><span class="lbl">Comment jouer</span><ul><li>Lisez cette fiche à voix basse, entre vous. Puis retournez-la sur la table.</li><li>Chaque jour, le Maire vous donne une enveloppe : c’est un indice que vous êtes seuls à connaître. À vous de choisir si vous le partagez… ou pas !</li><li>Notez tout dans votre carnet d’enquête et choisissez chaque jour un nouveau messager.</li></ul></div>
+    <div class="cut"><div><b>Carte de rôle</b> (facultatif)<small>À découper. Si votre maison reçoit le plus de voix, donnez-la au Maire.</small></div><div class="rc"><span class="n" style="font-size:20pt">${m.n}</span><b>${fr(R.court)}</b></div></div>`, '', 'Fiche secrète');
+});
+
+/* ---------- 17-19. enveloppes ---------- */
+[0, 1, 2].forEach(j => {
+  html += page(`<div style="display:flex;justify-content:space-between;align-items:end"><div><p class="kicker">Enveloppes d’indices</p><h2 style="font-size:22pt">Jour ${j + 1}</h2></div><p style="font-size:9pt;color:#4a5d7a;max-width:110mm;text-align:right">Découpez les 8 cartes. Pliez le rabat vers le haut, sur le texte : seule l’étiquette reste visible. À distribuer après l’indice du tableau.</p></div>
+    <div class="cards">${D.maisons.map(m => `<div class="card"><div class="lab"><span>Jour ${j + 1}</span><b>Maison n°${m.n}</b><span>${fr(m.nom.replace('L’Atelier de jouets', 'L’Atelier'))}</span></div><div class="txt">${fr(m.env[j])}</div><div class="flap">plier ici vers le haut</div></div>`).join('')}</div>`, '', 'Enveloppes, jour ' + (j + 1));
+});
+
+/* ---------- 20. carnet ---------- */
+html += page(`<div style="display:flex;justify-content:space-between;align-items:end"><div><p class="kicker">Carnet d’enquête</p><h2 style="font-size:24pt">Maison n° <span class="blank" style="min-width:20mm"></span></h2></div><p style="font-size:9pt;color:#4a5d7a">À photocopier en 8 exemplaires.</p></div>
+  <table class="grid"><thead><tr><th style="width:9mm">N°</th><th style="width:44mm">Maison</th><th>Quartier</th><th>Animal</th><th>Écharpe</th><th style="width:52mm">Nos soupçons</th><th style="width:22mm">Farfadet ?</th></tr></thead><tbody>
+  ${D.maisons.map(m => `<tr><td class="n" style="font-size:13pt">${m.n}</td><td><b>${fr(m.nom)}</b><br><span style="font-size:9pt">famille ${fr(m.famille)}</span></td><td>${m.quartier}</td><td>${fr(m.animal)}</td><td>${col(m.echarpe).replace('écharpe ', '')}</td><td></td><td style="font-size:8.5pt">oui · non · ?</td></tr>`).join('')}</tbody></table>
+  <div class="cols"><div class="box w"><h3>Les indices du tableau</h3>${[1, 2, 3].map(j => `<p style="margin-top:1.5mm"><b>Jour ${j}</b></p><div class="lines"><div></div><div></div></div>`).join('')}</div>
+  <div class="box w"><h3>Ce que nous ont dit les autres maisons</h3><div class="lines">${'<div></div>'.repeat(9)}</div></div></div>
+  <div class="box"><b>Astuce de détective :</b> chaque indice du tableau vient d’une des deux maisons Farfadets. Cherchez deux maisons qui, ensemble, expliquent tous les indices !</div>`, '', 'Carnet d’enquête');
+
+/* ---------- 21. bonus ---------- */
+html += page(`<div style="display:flex;justify-content:space-between;align-items:end"><div><p class="kicker">Cartes bonus</p><h2 style="font-size:22pt">Pour les gagnants des énigmes</h2></div><p style="font-size:9pt;color:#4a5d7a">À découper. Remettez-en une, en secret, à la maison qui trouve l’énigme en premier.</p></div>
+  <div class="bon">${D.bonus.map(b => `<div><span class="L">${b.lettre}</span><h3 style="font-size:18pt">${fr(b.titre)}</h3><p>${fr(b.texte)}</p></div>`).join('')}</div>`, '', 'Cartes bonus');
+
+/* ---------- 22. bulletins ---------- */
+const bulletin = `<div><h3 style="font-size:17pt">Bulletin du Grand Conseil</h3><p>Maison n° <span class="blank"></span></p>
+  <p><b>Les deux maisons Farfadets sont :</b><br>n° <span class="blank"></span> et n° <span class="blank"></span></p>
+  <div><b>L’Étoile est cachée :</b>${D.cachettes.map(c => `<div class="ck"><i></i><span>${fr(c.txt)}</span></div>`).join('')}</div>
+  <div><b>Pourquoi ?</b><div class="lines"><div></div><div></div><div></div></div></div>
+  <p style="font-size:9pt;color:#4a5d7a;display:flex;gap:2mm;align-items:center">Flocons gagnés : <i class="bx"></i><i class="bx"></i><i class="bx"></i></p></div>`;
+html += page(`<div style="display:flex;justify-content:space-between;align-items:end"><div><p class="kicker">Bulletins</p><h2 style="font-size:22pt">Le Grand Conseil</h2></div><p style="font-size:9pt;color:#4a5d7a">À imprimer en 2 exemplaires et à découper (un bulletin par maison).</p></div>
+  <div class="bul">${bulletin.repeat(4)}</div>`, '', 'Bulletins');
+
+/* ---------- 23. diplômes ---------- */
+const dip = `<div class="dip"><div>${W.village({ night: false, star: true, fit: 'xMidYMax slice' }).replace('<svg ', '<svg style="border-radius:3mm;width:74mm;height:100mm" ')}</div><div style="display:grid;gap:3mm">
+  <p class="kicker">Village de Givreville</p><h2>Diplôme de détective</h2>
+  <p>Le Maire certifie que la maison</p><div class="line"></div>
+  <p>a mené l’enquête avec courage et flair, et a aidé à retrouver l’Étoile de Givre.</p>
+  <p>Flocons gagnés : <span class="blank"></span></p><p>Signature du Maire : <span class="blank" style="min-width:40mm"></span></p></div></div>`;
+html += page(dip + dip, '', 'Diplômes');
+
+document.getElementById('kit').innerHTML = html;
+}
+</script>
+</body>
+</html>

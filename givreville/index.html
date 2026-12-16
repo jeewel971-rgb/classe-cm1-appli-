@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Mystère de Givreville</title>
+<meta name="claude:search" content="Plateau de jeu à projeter au tableau pour mener une enquête à rôles cachés avec une classe, dans un village d’hiver dont l’étoile magique a été volée. Le maître du jeu enchaîne les nuits et les jours, révèle les indices, lance un minuteur, pose des énigmes et dévoile les rôles après chaque vote. Proche d’une murder party ou d’un jeu de loup-garou pour enfants, avec un village enneigé illustré.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0c1a31);--ink:light-dark(#13233f,#e8f2ff);--soft:light-dark(#4a5d7a,#a9bfdc);
+  --ice:light-dark(#e4f3fd,#142a4d);--ice2:light-dark(#cbe7fa,#1d3a66);--line:light-dark(#bcd6ea,#2b4a76);
+  --red:#d93a3a;--redink:light-dark(#b52626,#ff8a8a);--star:#ffcf3a;--night:#081429;--nightink:#e8f1ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16px,.55vw + 11px,21px)/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0;font-weight:800}
+h1{font-size:clamp(34px,2.6vw + 14px,56px)}h2{font-size:clamp(28px,1.8vw + 12px,44px)}h3{font-size:clamp(21px,.8vw + 13px,28px)}
+p{margin:0}
+svg{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit}
+.btn{min-height:46px;padding:8px 18px;border-radius:14px;border:2px solid var(--ink);background:transparent;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:hover{background:var(--ice)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}.btn.main:hover{background:#c12e2e}
+.btn.ghost{border-color:transparent}
+.btn.sm{min-height:44px;padding:6px 12px;font-size:.88em}
+:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px max(2.5vw,16px);background:var(--bg);border-bottom:2px solid var(--line)}
+.brand{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.35em;border:0;background:none;cursor:pointer;padding:0;min-height:44px}
+.where{display:flex;align-items:center;gap:10px;font-weight:800}
+.where .day{background:var(--ink);color:var(--bg);border-radius:999px;padding:2px 14px;white-space:nowrap}
+.where .ph{white-space:nowrap}
+@media(max-width:640px){.where .ph{display:none}}
+.menu{display:flex;gap:2px;margin-left:auto;overflow-x:auto;max-width:100%}
+.top .menu .btn{flex:none;border-color:transparent;padding:6px 10px;font-size:.9em}
+body.dark .top{background:var(--night);color:var(--nightink);border-color:#1d3358}
+body.dark .top .btn:hover{background:#17284a}
+body.dark .where .day{background:var(--nightink);color:var(--night)}
+.wrap{padding:clamp(14px,2.2vw,32px) max(2.5vw,16px);max-width:1640px;margin:0 auto}
+.dark{background:var(--night);color:var(--nightink)}
+.dark .btn{border-color:var(--nightink)}.dark .btn:hover{background:#17284a}.dark .btn.main{border-color:var(--red)}.dark .btn.main:hover{background:#c12e2e}
+/* accueil */
+.poster{display:grid}
+.poster .t{padding:clamp(18px,2.6vw,36px) max(2.5vw,16px) clamp(14px,2vw,26px);display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between}
+.poster .t p{font-size:1.2em;opacity:.9;margin-top:6px}
+.poster .acts{display:flex;flex-wrap:wrap;gap:12px}
+@media(min-width:760px){.poster{height:calc(100vh - 64px);grid-template-rows:auto minmax(0,1fr)}.poster svg{width:100%;height:100%}}
+.sky{overflow:hidden}.sky svg{width:100%;height:clamp(200px,40vh,480px)}
+/* histoire */
+.story{max-width:1100px;margin:0 auto;display:grid;gap:22px;padding-bottom:40px}
+.story p{font-size:clamp(20px,1.1vw + 12px,34px);line-height:1.4}
+.story p.old{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+/* règles */
+.rules{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,40px)}
+@media(max-width:900px){.rules{grid-template-columns:minmax(0,1fr)}}
+ol.rl{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:r}
+ol.rl li{counter-increment:r;display:grid;grid-template-columns:2.1em minmax(0,1fr);gap:10px;align-items:start}
+ol.rl li::before{content:counter(r);font-family:'Baloo 2';font-weight:800;background:var(--ice2);border-radius:50%;width:1.8em;height:1.8em;display:grid;place-items:center}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:560px){.roles{grid-template-columns:minmax(0,1fr)}}
+.role{background:var(--ice);border-radius:16px;padding:14px 16px}
+.role.f{background:light-dark(#fde3e3,#4a1c24)}
+.role b{display:block;font-family:'Baloo 2';font-size:1.25em;line-height:1.1}
+.role small{display:block;font-weight:800;color:var(--soft);margin-bottom:4px}
+.note{background:var(--ice2);border-radius:16px;padding:14px 18px;font-weight:700}
+/* nuit */
+.nightv{min-height:calc(100% - 64px);display:grid;grid-template-rows:auto 1fr}
+.ns{max-width:1150px;margin:0 auto;padding:clamp(18px,3vw,40px) max(2.5vw,16px);display:grid;gap:18px;align-content:start}
+.ns .say{font-family:'Baloo 2';font-weight:700;font-size:clamp(26px,2.2vw + 12px,54px);line-height:1.15}
+.ns .then{font-size:1.2em;opacity:.85}
+.ns .mj{font-size:.95em;opacity:.7;border-left:3px solid #5e7ba6;padding-left:12px}
+.dots{display:flex;gap:8px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}.dark .dots i{background:#2a4572}.dots i.on,.dark .dots i.on{background:var(--star)}
+/* plateau */
+.board{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(14px,2vw,30px);align-items:start}
+@media(max-width:980px){.board{grid-template-columns:minmax(0,1fr)}}
+.map{border-radius:20px;overflow:hidden;background:var(--ice)}
+.panel{background:var(--ice);border-radius:20px;padding:clamp(16px,1.8vw,28px);display:grid;gap:16px}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.steps span{font-size:.8em;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--soft)}
+.steps span.on{background:var(--ink);color:var(--bg)}
+.steps span.done{color:var(--ink)}
+.cons{font-size:1.12em}
+.timer{display:grid;gap:10px;justify-items:start}
+.tm{font-family:'Baloo 2';font-weight:800;font-size:clamp(64px,6vw + 20px,140px);line-height:.9;font-variant-numeric:tabular-nums}
+.tm.end{color:var(--redink);animation:pulse 1s ease-in-out 3}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.grid8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hb{min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:800;padding:6px 8px;line-height:1.15;display:grid;justify-items:center;align-content:center;text-align:center}
+.hb b{font-family:'Baloo 2';font-size:1.5em;line-height:1}
+.hb small{font-size:.74em;color:var(--soft)}
+.hb:hover{border-color:var(--ink)}
+.hb.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.hb.sel small{color:inherit}
+.hb.x{opacity:.55}
+.big{font-family:'Baloo 2';font-weight:700;font-size:clamp(24px,1.4vw + 12px,38px);line-height:1.15}
+.clue{background:var(--bg);border-radius:18px;padding:18px 20px;display:grid;gap:8px}
+.clue small{font-weight:800;color:var(--soft)}
+.clue.lock{background:transparent;border:2px dashed var(--line);color:var(--soft)}
+.clues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.clues .clue{padding:14px 16px;font-size:.92em}
+@media(max-width:760px){.clues{grid-template-columns:minmax(0,1fr)}}
+.clues .clue{background:var(--ice)}
+.clues .clue.lock{background:transparent}
+.sec{margin-top:clamp(22px,3vw,40px)}
+.sec h2{margin-bottom:12px}
+.navp{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+/* registre */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:.85em;color:var(--soft)}
+td.n{font-family:'Baloo 2';font-weight:800;font-size:1.4em}
+.sw{display:inline-block;width:1em;height:1em;border-radius:4px;vertical-align:-.12em;margin-right:6px;border:1px solid #0003}
+.tag{font-size:.8em;font-weight:800;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.tag.f{background:var(--red);color:#fff}.tag.i{background:var(--ice2)}
+/* conseil, révélation, fête */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,40px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.opts{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.opts li{background:var(--ice);border-radius:14px;padding:10px 14px;font-weight:700}
+.tl{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:12px 16px;border-radius:16px;background:var(--ice)}
+.tl li b{font-family:'Baloo 2';font-size:1.2em;line-height:1.2}
+.tl li.now{background:var(--ink);color:var(--bg)}
+@media(max-width:560px){.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.culprits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.culprits div{background:var(--red);color:#fff;border-radius:20px;padding:20px}
+.culprits b{display:block;font-family:'Baloo 2';font-size:clamp(28px,2vw + 12px,48px);line-height:1}
+.win{font-family:'Baloo 2';font-weight:800;font-size:clamp(26px,1.8vw + 12px,44px);line-height:1.1}
+/* modale */
+.modal{position:fixed;inset:0;z-index:50;background:#06102199;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.box{background:var(--bg);color:var(--ink);border-radius:22px;max-width:min(1100px,100%);width:100%;max-height:calc(100% - 16px);overflow:auto;padding:clamp(18px,2.5vw,36px);display:grid;gap:16px;position:relative}
+.box .x{position:absolute;top:10px;right:10px}
+.list{display:grid;gap:8px}
+.list button{text-align:left;justify-content:flex-start;width:100%}
+.reveal{text-align:center;display:grid;gap:14px;justify-items:center;padding:10px 0}
+.card{width:150px;height:200px;border-radius:18px;background:repeating-linear-gradient(45deg,#1d3a6b 0 14px,#24477f 14px 28px);border:6px solid #fff;box-shadow:0 10px 30px #0004;animation:flip 1.5s ease-in-out}
+@keyframes flip{0%{transform:rotateY(0)}50%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.res{font-family:'Baloo 2';font-weight:800;font-size:clamp(40px,4vw + 14px,86px);line-height:1}
+.res.f{color:var(--redink)}
+/* neige */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.card,.tm.end{animation:none}}
+.muted{color:var(--soft)}
+.dark .muted{color:#a9bfdc}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <button class="brand" data-act="home" aria-label="Retour à l’accueil">Givreville</button>
+  <div class="where" id="where"></div>
+  <nav class="menu" aria-label="Outils du Maire">
+    <button class="btn" data-act="modal" data-arg="histoire">Histoire</button>
+    <button class="btn" data-act="modal" data-arg="regles">Règles</button>
+    <button class="btn" data-act="modal" data-arg="registre">Registre</button>
+    <button class="btn" data-act="modal" data-arg="enigmes">Énigme</button>
+    <button class="btn" data-act="modal" data-arg="coups">Coup de pouce</button>
+    <button class="btn" data-act="modal" data-arg="reset">Nouvelle partie</button>
+  </nav>
+</header>
+<main id="app"><p class="wrap">Chargement du village…</p></main>
+<div id="modal" class="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mt"><button class="btn sm x" data-act="close">Fermer</button><div id="mb"></div></div></div>
+<div id="snow" aria-hidden="true"></div>
+<script src="data.js"></script>
+<script src="dessin.js"></script>
+<script>
+{
+const D = window.GV, W = window.GVdraw;
+const app = document.getElementById('app'), mb = document.getElementById('mb'), modal = document.getElementById('modal');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr = s => esc(s).replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ');
+const M = n => D.maisons[n - 1];
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const QUI = { villageois: 'De simples villageois.', chouette: 'C’était la Chouette des Neiges !', gardien: 'C’était le Gardien du Feu !' };
+const FARF = D.maisons.filter(m => m.role === 'farfadet').map(m => m.n);
+const KEY = 'givreville-v1';
+const fresh = () => ({ v: 'accueil', intro: 0, jour: 1, nuit: 0, ph: 0, fonte: 0, gel: {}, votes: {}, etats: {}, vus: [], t: { left: 0, run: false, end: 0 }, rev: 0, enig: [], cv: null });
+let S = fresh(), ac = null, revealTok = 0;
+
+const roleLabel = m => m.role === 'farfadet' ? 'Farfadet !' : m.role === 'villageois' ? 'Innocente' : D.roles[m.role].court;
+const level = () => S.v === 'fete' ? 1 : Math.max(.12, 1 - .25 * S.fonte);
+const allFound = () => FARF.every(n => S.etats[n] === 'demasquee');
+const statut = n => ({ gel: S.v === 'jour' && S.gel[S.jour] === n, etat: S.etats[n], label: S.etats[n] === 'innocente' ? roleLabel(M(n)) : '' });
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); return d && d.v ? d : null; } catch (e) { return null; } }
+
+/* ---------- minuteur ---------- */
+const left = () => S.t.run ? Math.max(0, Math.ceil((S.t.end - Date.now()) / 1000)) : S.t.left;
+const mmss = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function setTimer(sec) { S.t = { left: sec, run: false, end: 0, base: sec }; }
+function timerHTML() {
+  return `<div class="timer"><div class="tm" id="tm" aria-live="off">${mmss(left())}</div>
+    <div class="row"><button class="btn main" data-act="t-toggle" id="tbtn">${S.t.run ? 'Pause' : left() ? 'Lancer le minuteur' : 'Temps écoulé'}</button>
+    <button class="btn sm" data-act="t-add">+30 s</button><button class="btn sm ghost" data-act="t-reset">Remettre à ${mmss(S.t.base || 0)}</button></div></div>`;
+}
+function ding() {
+  try {
+    if (!ac) return;
+    [0, .28, .56].forEach((d, i) => {
+      const o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime + d;
+      o.type = 'sine'; o.frequency.value = [988, 1319, 1568][i];
+      g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.25, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + .9);
+      o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + 1);
+    });
+  } catch (e) {}
+}
+setInterval(() => {
+  const el = document.getElementById('tm'); if (!el) return;
+  const l = left(); el.textContent = mmss(l);
+  if (S.t.run && l === 0) {
+    S.t = { ...S.t, left: 0, run: false }; save(); ding(); el.classList.add('end');
+    const b = document.getElementById('tbtn'); if (b) b.textContent = 'Temps écoulé';
+  }
+}, 250);
+
+/* ---------- en-tête ---------- */
+function head() {
+  const w = document.getElementById('where');
+  const pct = Math.round(level() * 100);
+  let t = '';
+  if (S.v === 'nuit') t = `<span class="day">Nuit ${S.jour}</span>`;
+  else if (S.v === 'jour') t = `<span class="day">Jour ${S.jour} sur 3</span><span class="ph">${fr(D.phases[S.ph].titre)}</span>`;
+  else if (S.v === 'conseil') t = `<span class="day">Le Grand Conseil</span>`;
+  else if (S.v === 'revelation' || S.v === 'fete') t = `<span class="day">La vérité</span>`;
+  w.innerHTML = t + (S.v === 'accueil' ? '' : `<span title="L’Étoile de Givre">${W.starIcon(level(), 34)}</span><span class="ph">${S.v === 'fete' ? 'Étoile retrouvée !' : 'Étoile : ' + pct + '\u00a0%'}</span>`);
+}
+
+/* ---------- vues ---------- */
+function vAccueil() {
+  const back = S.last && S.last !== 'accueil';
+  return `<section class="poster dark"><div class="t"><div><h1>${fr(D.titre)}</h1><p>${fr(D.sousTitre)}</p></div>
+    <div class="acts">${back ? `<button class="btn main" data-act="resume">Reprendre la partie</button>` : ''}
+    <button class="btn${back ? '' : ' main'}" data-act="go" data-arg="histoire">Raconter l’histoire</button>
+    <button class="btn" data-act="go" data-arg="regles">Voir les règles</button></div></div>
+    ${W.village({ night: true, star: false, fit: 'xMidYMax slice' })}</section>`;
+}
+function vHistoire() {
+  const ps = D.intro.slice(0, S.intro + 1).map((p, i) => `<p class="${i < S.intro ? 'old' : ''}">${fr(p)}</p>`).join('');
+  const last = S.intro >= D.intro.length - 1;
+  return `<section class="dark" style="min-height:100%"><div class="sky">${W.village({ night: true, star: false, fit: 'xMidYMid slice' })}</div>
+    <div class="wrap story"><h2>Le Maire s’adresse au village</h2>${ps}
+    <div class="row">${S.intro > 0 ? '<button class="btn" data-act="intro-prev">Retour</button>' : ''}
+    ${last ? '<button class="btn main" data-act="go" data-arg="regles">Les règles du jeu</button>' : '<button class="btn main" data-act="intro-next">Suite</button>'}</div></div></section>`;
+}
+function rulesHTML(withTimer) {
+  const R = D.roles;
+  const rc = (k, nb, f) => `<div class="role${f ? ' f' : ''}"><small>${nb}</small><b>${fr(R[k].nom)}</b>${fr(R[k].pouvoir)}</div>`;
+  return `<div class="rules"><div><h2 id="mt">Les règles du jeu</h2><ol class="rl">${D.regles.map(r => `<li><span>${fr(r)}</span></li>`).join('')}</ol></div>
+    <div><h3>Les rôles</h3><div class="roles">${rc('farfadet', '2 maisons', true)}${rc('chouette', '1 maison')}${rc('gardien', '1 maison')}${rc('villageois', '4 maisons')}</div>
+    <p class="note" style="margin-top:14px">${fr(D.gel)}</p>
+    ${withTimer ? `<div class="panel" style="margin-top:14px"><h3>Avant la première nuit</h3><p>Chaque maison lit sa fiche secrète, à voix basse.</p>${timerHTML()}<button class="btn main" data-act="start-night">Que la première nuit tombe !</button></div>` : ''}</div></div>`;
+}
+function vRegles() { if (!S.t.base) setTimer(180); return `<section class="wrap">${rulesHTML(true)}</section>`; }
+
+function vNuit() {
+  const st = D.nuit[S.nuit], last = S.nuit === D.nuit.length - 1;
+  return `<section class="nightv dark"><div class="sky">${W.village({ night: true, star: false, statut, fit: 'xMidYMid slice' })}</div>
+    <div class="ns"><div class="row" style="justify-content:space-between"><h2>Nuit ${S.jour}</h2><div class="dots">${D.nuit.map((_, i) => `<i class="${i <= S.nuit ? 'on' : ''}"></i>`).join('')}</div></div>
+    <p class="say">${fr(st.dire)}</p>
+    ${st.fin ? `<p class="then">Puis : « ${fr(st.fin)} »</p>` : ''}
+    <p class="mj">${fr(st.mj)}</p>
+    <div class="row">${S.nuit > 0 ? '<button class="btn" data-act="night-prev">Retour</button>' : ''}
+    <button class="btn main" data-act="night-next">${last ? 'Le jour se lève' : 'Étape suivante'}</button></div></div></section>`;
+}
+
+function houseBtns(act, sel, extra) {
+  return `<div class="grid8">${D.maisons.map(m => `<button class="hb${sel === m.n ? ' sel' : ''}${S.etats[m.n] ? ' x' : ''}" data-act="${act}" data-arg="${m.n}"><b>${m.n}</b><small>${fr(m.nom.replace('L’Atelier de jouets', 'L’Atelier'))}</small></button>`).join('')}</div>${extra || ''}`;
+}
+function voteResult(n) {
+  if (n === 0) return `<p class="big">Égalité : personne ne retourne sa carte aujourd’hui.</p>`;
+  const m = M(n), f = m.role === 'farfadet';
+  return `<p class="big">Maison n°${n}, ${fr(m.nom)} : <span style="color:var(${f ? '--redink' : '--ink'})">${f ? 'Farfadets démasqués !' : 'innocente (' + fr(D.roles[m.role].nom.toLowerCase()) + ')'}</span></p>`;
+}
+function panel() {
+  const p = D.phases[S.ph];
+  let body = '';
+  if (p.id === 'reveil') {
+    const g = S.gel[S.jour];
+    body = (g === undefined ? `<p><b>Cette nuit, quelle maison les Farfadets ont-ils gelée ?</b></p>` : g === 0
+      ? `<p class="big">Le Gardien du Feu veillait : cette nuit, personne n’a été gelé !</p>`
+      : `<p class="big">Cette nuit, la maison n°${g}, ${fr(M(g).nom)}, a été gelée ! Pendant le Conseil, ce sera une statue de glace.</p>`)
+      + houseBtns('gel', g, `<button class="btn sm" data-act="gel" data-arg="0">Personne : la maison visée était protégée</button>`);
+  } else if (p.id === 'indice') {
+    const c = D.indices[S.jour - 1];
+    body = S.vus.includes(S.jour) ? `<div class="clue"><small>Indice du jour ${c.jour}</small><h3>${fr(c.titre)}</h3><p class="big">${fr(c.texte)}</p></div>`
+      : `<button class="btn main" data-act="show-clue">Révéler l’indice du jour</button>`;
+  } else if (p.id === 'vote') {
+    const v = S.votes[S.jour];
+    body = timerHTML() + (v === undefined ? `<p><b>Quelle maison a reçu le plus de voix ?</b> En cas d’égalité, faites revoter entre les maisons à égalité.</p>${houseBtns('vote', null, '<button class="btn sm" data-act="vote" data-arg="0">Encore égalité : personne</button>')}` : voteResult(v) + '<button class="btn sm ghost" data-act="vote-undo">Corriger le vote</button>');
+  } else {
+    body = timerHTML();
+    if (p.id === 'conseil' && S.gel[S.jour]) body += `<p class="note">Statues de glace : la maison n°${S.gel[S.jour]} (${fr(M(S.gel[S.jour]).nom)}) n’a pas le droit de parler.</p>`;
+    if (p.id === 'enquete') body += `<p class="muted">Si l’enquête piétine, lancez une énigme ou un coup de pouce depuis le menu.</p>`;
+  }
+  const lastPh = S.ph === D.phases.length - 1;
+  const nextLbl = !lastPh ? 'Étape suivante : ' + fr(D.phases[S.ph + 1].titre.replace(/^(Le |La |Les |L’)/, '')) : allFound() ? 'Le village a gagné : Grand Conseil' : S.jour < 3 ? 'La nuit tombe…' : 'Le Grand Conseil';
+  return `<div class="panel"><div class="steps">${D.phases.map((x, i) => `<span class="${i === S.ph ? 'on' : i < S.ph ? 'done' : ''}">${fr(cap(x.titre.replace(/^(Le |La |Les |L’)/, '')))}</span>`).join('')}</div>
+    <h2>${fr(p.titre)}</h2><p class="cons">${fr(p.consigne)}</p>${body}
+    <div class="navp">${S.ph > 0 ? '<button class="btn" data-act="ph-prev">Retour</button>' : '<span></span>'}<button class="btn main" data-act="ph-next">${nextLbl}</button></div></div>`;
+}
+function cluesHTML() {
+  return `<div class="clues">${D.indices.map(c => S.vus.includes(c.jour)
+    ? `<div class="clue"><small>Jour ${c.jour}</small><h3>${fr(c.titre)}</h3><p>${fr(c.texte)}</p></div>`
+    : `<div class="clue lock"><small>Jour ${c.jour}</small><h3>À découvrir</h3><p>Le Maire révélera cet indice le jour ${c.jour}.</p></div>`).join('')}</div>`;
+}
+function registreHTML() {
+  const col = c => `<span class="sw" style="background:${D.couleurs[c]}"></span>${c}`;
+  return `<div class="scroll"><table class="stack"><thead><tr><th>N°</th><th>Maison</th><th>Famille</th><th>Quartier</th><th>Animal</th><th>Écharpe</th><th>Statut</th></tr></thead><tbody>
+    ${D.maisons.map(m => `<tr><td class="n">${m.n}</td><td><b>${fr(m.nom)}</b></td><td>${fr(m.famille)}</td><td>${m.quartier}</td><td>${fr(m.animal)} (${fr(m.nomAnimal)})</td><td>${col(m.echarpe)}</td>
+    <td>${S.etats[m.n] === 'demasquee' ? '<span class="tag f">Farfadet</span>' : S.etats[m.n] === 'innocente' ? `<span class="tag i">${fr(roleLabel(m))}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function vJour() {
+  return `<section class="wrap"><div class="board"><div><div class="map">${W.village({ night: false, star: false, statut })}</div>
+    <h3 class="sec" style="margin-top:20px">Les indices du tableau</h3>${cluesHTML()}</div>${panel()}</div>
+    <div class="sec"><h2>Le Registre de Givreville</h2>${registreHTML()}</div></section>`;
+}
+
+function vConseil() {
+  const hidden = FARF.some(n => S.etats[n] !== 'demasquee');
+  return `<section class="wrap"><div class="split"><div class="panel"><h2>Le Grand Conseil</h2>
+    <p class="cons">L’Étoile n’a plus que quelques minutes ! Chaque maison remplit son bulletin en secret :</p>
+    <ol class="rl"><li><span>Les deux maisons Farfadets.</span></li><li><span>La cachette de l’Étoile.</span></li><li><span>Une phrase pour expliquer pourquoi.</span></li></ol>
+    ${timerHTML()}</div>
+    <div><h3>Où est cachée l’Étoile ?</h3><ul class="opts" style="margin-top:10px">${D.cachettes.map(c => `<li>${fr(c.txt)}</li>`).join('')}</ul>
+    <div class="panel" style="margin-top:16px">${hidden
+      ? `<p><b>Dépouillement :</b> quelle maison est la plus accusée sur les bulletins ? Elle retourne sa carte.</p>${S.cv == null ? houseBtns('cvote', null) : voteResult(S.cv)}`
+      : `<p class="big">Les deux maisons Farfadets ont déjà été démasquées. Il ne reste qu’à trouver l’Étoile !</p>`}
+      <button class="btn main" data-act="go" data-arg="revelation">Découvrir la vérité</button></div></div></div>
+    <div class="sec"><h2>Le Registre de Givreville</h2>${registreHTML()}</div></section>`;
+}
+function vRevelation() {
+  const n = D.verite.length, r = S.rev;
+  let body;
+  if (r === 0) body = `<p class="big">Les Farfadets du Dégel étaient…</p><div class="culprits">${FARF.map(k => `<div><small>Maison n°${k}</small><b>${fr(M(k).nom)}</b>la famille ${fr(M(k).famille)}</div>`).join('')}</div>`;
+  else if (r <= n) body = `<div class="dots">${D.verite.map((_, i) => `<i class="${i < r ? 'on' : ''}"></i>`).join('')}</div><h3>${fr(D.verite[r - 1].h)}</h3><p class="big">${fr(D.verite[r - 1].t)}</p>`;
+  else body = `<p class="big">Et l’Étoile ? Elle était cachée… <b>${fr(D.cachettes.find(c => c.vrai).txt.toLowerCase())}</b>, dans un colis marqué « Ne pas ouvrir avant le printemps » !</p>`;
+  return `<section class="wrap"><div class="split"><div class="map">${W.village({ night: false, star: r > n, statut: k => ({ etat: FARF.includes(k) ? 'demasquee' : S.etats[k], label: S.etats[k] === 'innocente' ? roleLabel(M(k)) : '' }) })}</div>
+    <div class="panel"><h2>Ce qui s’est vraiment passé</h2>${body}
+    <div class="navp">${r > 0 ? '<button class="btn" data-act="rev-prev">Retour</button>' : '<span></span>'}<button class="btn main" data-act="${r > n ? 'go' : 'rev-next'}" data-arg="fete">${r > n ? 'Que la fête commence !' : 'La suite'}</button></div></div></div></section>`;
+}
+function vFete() {
+  const v = allFound();
+  return `<section class="poster dark" style="grid-template-rows:minmax(0,1fr)">${W.village({ night: true, star: true, fit: 'xMidYMax slice', statut: k => ({ etat: FARF.includes(k) ? 'demasquee' : '' }) })}</section>
+    <section class="wrap"><div class="split"><div><h1>La Grande Fête de l’Hiver peut commencer !</h1>
+    <p class="win" style="margin-top:14px">${v ? 'Le village a gagné : les deux maisons Farfadets ont été démasquées.' : 'Les Farfadets ont gagné la partie… mais grâce à vos bulletins, l’Étoile est retrouvée !'}</p>
+    <h3 style="margin-top:22px">Comptez vos flocons</h3><ul class="opts" style="margin-top:10px">${D.flocons.map(f => `<li>${fr(f)}</li>`).join('')}</ul></div>
+    <div class="panel"><h3>Les petits secrets du village</h3><ul class="opts">${D.secretsFin.map(s => `<li style="background:var(--bg)">${fr(s)}</li>`).join('')}</ul></div></div></section>`;
+}
+
+/* ---------- modales ---------- */
+function openModal(kind, arg) {
+  let h = '';
+  if (kind === 'histoire') h = `<h2 id="mt">L’histoire</h2>${D.intro.map(p => `<p class="big" style="font-weight:700">${fr(p)}</p>`).join('')}`;
+  else if (kind === 'regles') h = rulesHTML(false);
+  else if (kind === 'registre') h = `<h2 id="mt">Le Registre de Givreville</h2>${registreHTML()}`;
+  else if (kind === 'enigmes') h = `<h2 id="mt">Les énigmes du Maire</h2><p>La première maison qui montre la bonne réponse sur son ardoise reçoit une carte bonus (A, B, C ou D).</p>
+    <div class="list">${D.enigmes.map((e, i) => `<button class="btn" data-act="enig" data-arg="${i}">${fr(e.titre)}${S.enig.includes(i) ? ' <span class="muted">(déjà posée)</span>' : ''}</button>`).join('')}</div>`;
+  else if (kind === 'enig') { const e = D.enigmes[arg]; h = `<h2 id="mt">${fr(e.titre)}</h2><p class="big">${fr(e.q)}</p><div id="ans"><button class="btn main" data-act="enig-ans" data-arg="${arg}">Voir la réponse</button></div><div class="row"><button class="btn sm" data-act="modal" data-arg="enigmes">Autres énigmes</button></div>`; }
+  else if (kind === 'coups') h = `<h2 id="mt">Les coups de pouce</h2><div class="list">${D.coups.map((c, i) => `<button class="btn" data-act="coup" data-arg="${i}">Coup de pouce ${i + 1}</button>`).join('')}</div>`;
+  else if (kind === 'coup') h = `<h2 id="mt">Coup de pouce du Maire</h2><p class="big">${fr(D.coups[arg])}</p><div class="row"><button class="btn sm" data-act="modal" data-arg="coups">Autres coups de pouce</button></div>`;
+  else if (kind === 'reset') h = `<h2 id="mt">Recommencer une partie ?</h2><p>La partie en cours (jour, votes, indices révélés) sera effacée.</p><div class="row"><button class="btn main" data-act="reset-yes">Oui, tout recommencer</button><button class="btn" data-act="close">Non, continuer</button></div>`;
+  mb.innerHTML = h; modal.hidden = false; modal.querySelector('.x').focus();
+}
+function closeModal() { modal.hidden = true; mb.innerHTML = ''; }
+
+function reveal(n, where) {
+  const m = M(n), tok = ++revealTok;
+  mb.innerHTML = `<div class="reveal"><p class="big">La maison n°${n}, ${fr(m.nom)},</p><p>retourne sa carte…</p><div class="card"></div></div>`;
+  modal.hidden = false;
+  setTimeout(() => {
+    if (tok !== revealTok) return;
+    const f = m.role === 'farfadet';
+    S.etats[n] = f ? 'demasquee' : 'innocente';
+    if (where === 'cv') S.cv = n; else S.votes[S.jour] = n;
+    save(); render();
+    const done = allFound();
+    mb.innerHTML = `<div class="reveal"><p class="big">La maison n°${n}, ${fr(m.nom)}, est…</p>
+      <p class="res${f ? ' f' : ''}">${f ? 'Farfadets du Dégel !' : 'Innocente !'}</p>
+      <p class="big">${f ? (done ? 'Les deux maisons Farfadets sont démasquées : le village a gagné !' : 'Une maison Farfadet démasquée… il en reste une !') : fr(QUI[m.role])}</p>
+      ${f && !done ? `<p>${fr('Les démasqués ne se réveillent plus la nuit, mais ils continuent à jouer… et ils ont toujours le droit de mentir !')}</p>` : ''}
+      <button class="btn main" data-act="close">Continuer</button></div>`;
+    modal.querySelector('.btn').focus();
+  }, 1700);
+}
+
+/* ---------- navigation ---------- */
+function render() {
+  const v = S.v;
+  app.innerHTML = v === 'histoire' ? vHistoire() : v === 'regles' ? vRegles() : v === 'nuit' ? vNuit() : v === 'jour' ? vJour()
+    : v === 'conseil' ? vConseil() : v === 'revelation' ? vRevelation() : v === 'fete' ? vFete() : vAccueil();
+  document.body.classList.toggle('dark', v === 'nuit' || v === 'accueil' || v === 'histoire');
+  snow(v === 'accueil' || v === 'nuit' || v === 'fete' || v === 'histoire');
+  head();
+}
+let snowOn = false;
+function snow(on) {
+  if (on === snowOn) return; snowOn = on;
+  const el = document.getElementById('snow');
+  el.innerHTML = on ? Array.from({ length: 46 }, () => { const s = (Math.random() * 5 + 3).toFixed(1); return `<i style="left:${(Math.random() * 100).toFixed(1)}%;width:${s}px;height:${s}px;animation-duration:${(Math.random() * 8 + 7).toFixed(1)}s;animation-delay:-${(Math.random() * 14).toFixed(1)}s"></i>`; }).join('') : '';
+}
+function go(v) { S.v = v; if (v === 'regles') setTimer(180); if (v === 'conseil') { setTimer(180); S.fonte = 3.5; } if (v === 'revelation') S.rev = 0; save(); render(); window.scrollTo(0, 0); }
+function setPhase(i) { S.ph = i; setTimer(D.phases[i].duree); }
+function nextPhase() {
+  if (S.ph < D.phases.length - 1) { setPhase(S.ph + 1); save(); render(); return; }
+  if (allFound() || S.jour >= 3) return go('conseil');
+  S.jour++; S.nuit = 0; go('nuit');
+}
+
+function act(a, arg) {
+  const n = arg == null ? null : Number(arg);
+  switch (a) {
+    case 'home': if (S.v !== 'accueil') S.last = S.v; return go('accueil');
+    case 'resume': S.v = S.last || 'accueil'; S.last = null; save(); render(); return;
+    case 'vote-undo': { const v = S.votes[S.jour]; delete S.votes[S.jour]; if (v && !Object.values(S.votes).includes(v) && S.cv !== v) delete S.etats[v]; break; }
+    case 'go': return go(arg);
+    case 'intro-next': S.intro = Math.min(D.intro.length - 1, S.intro + 1); break;
+    case 'intro-prev': S.intro = Math.max(0, S.intro - 1); break;
+    case 'start-night': S.jour = 1; S.nuit = 0; return go('nuit');
+    case 'night-next':
+      if (S.nuit < D.nuit.length - 1) { S.nuit++; break; }
+      S.fonte = S.jour; setPhase(0); return go('jour');
+    case 'night-prev': S.nuit = Math.max(0, S.nuit - 1); break;
+    case 'ph-next': return nextPhase();
+    case 'ph-prev': setPhase(Math.max(0, S.ph - 1)); break;
+    case 'gel': S.gel[S.jour] = n; break;
+    case 'show-clue': if (!S.vus.includes(S.jour)) S.vus.push(S.jour); break;
+    case 'vote': if (n === 0) { S.votes[S.jour] = 0; break; } return reveal(n, 'jour');
+    case 'cvote': return reveal(n, 'cv');
+    case 't-toggle':
+      if (S.t.run) S.t = { ...S.t, left: left(), run: false };
+      else if (left() > 0) S.t = { ...S.t, run: true, end: Date.now() + left() * 1000 };
+      break;
+    case 't-add': S.t = S.t.run ? { ...S.t, end: S.t.end + 30000 } : { ...S.t, left: left() + 30 }; break;
+    case 't-reset': S.t = { ...S.t, left: S.t.base || 0, run: false }; break;
+    case 'modal': return openModal(arg);
+    case 'enig': if (!S.enig.includes(n)) S.enig.push(n); save(); return openModal('enig', n);
+    case 'enig-ans': document.getElementById('ans').innerHTML = `<p class="big" style="color:var(--redink)">${fr(D.enigmes[n].r)}</p>`; return;
+    case 'coup': return openModal('coup', n);
+    case 'close': revealTok++; closeModal(); render(); return;
+    case 'reset-yes': S = fresh(); closeModal(); return go('accueil');
+    case 'rev-next': S.rev = Math.min(D.verite.length + 1, S.rev + 1); break;
+    case 'rev-prev': S.rev = Math.max(0, S.rev - 1); break;
+    default: return;
+  }
+  save(); render();
+}
+
+document.addEventListener('pointerdown', () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} }, true);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (b) { act(b.dataset.act, b.dataset.arg); return; }
+  if (e.target === modal) { revealTok++; closeModal(); render(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !modal.hidden) { revealTok++; closeModal(); render(); return; }
+  if (!modal.hidden || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const fwd = e.key === 'ArrowRight' || e.key === 'PageDown', back = e.key === 'ArrowLeft' || e.key === 'PageUp';
+  if (e.key === ' ' && e.target.tagName !== 'BUTTON' && document.getElementById('tm')) { e.preventDefault(); return act('t-toggle'); }
+  if (!fwd && !back) return;
+  const map = { histoire: fwd ? (S.intro < D.intro.length - 1 ? 'intro-next' : null) : 'intro-prev', nuit: fwd ? 'night-next' : 'night-prev', jour: fwd ? 'ph-next' : 'ph-prev', revelation: fwd ? (S.rev <= D.verite.length ? 'rev-next' : null) : 'rev-prev' };
+  const a = map[S.v]; if (a) { e.preventDefault(); act(a); }
+});
+
+function start(d) {
+  S = d && d.v ? { ...fresh(), ...d } : (load() || fresh());
+  if (S.t.run && left() === 0) S.t = { ...S.t, run: false, left: 0 };
+  render();
+}
+window.claude?.hot?.snapshot?.(() => S);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
