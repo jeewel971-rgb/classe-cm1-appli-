@@ -328,7 +328,7 @@ function vJour() {
 function vConseil() {
   const hidden = FARF.some(n => S.etats[n] !== 'demasquee');
   return `<section class="wrap"><div class="split"><div class="panel"><h2>Le Grand Conseil</h2>
-    <p class="cons">L’Étoile n’a plus que quelques minutes ! Chaque maison remplit son bulletin en secret :</p>
+    <p class="cons">L’Étoile n’a plus que quelques minutes ! Sur une feuille, chaque maison écrit en secret :</p>
     <ol class="rl"><li><span>Les deux maisons Farfadets.</span></li><li><span>La cachette de l’Étoile.</span></li><li><span>Une phrase pour expliquer pourquoi.</span></li></ol>
     ${timerHTML()}</div>
     <div><h3>Où est cachée l’Étoile ?</h3><ul class="opts" style="margin-top:10px">${D.cachettes.map(c => `<li>${fr(c.txt)}</li>`).join('')}</ul>

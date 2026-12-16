@@ -8,9 +8,10 @@ Farfadets se cachent parmi les élèves. Personne n'est éliminé.
 
 - `index.html` : l'appli à projeter au tableau (histoire, nuits, jours, minuteur,
   indices, énigmes, votes, révélation finale). Ouvrir directement dans un navigateur.
-- `Le-Mystere-de-Givreville-kit.pdf` : le kit à imprimer (guide du Maire, solution,
-  chevalets, fiches secrètes, enveloppes d'indices, carnet d'enquête, cartes bonus,
-  bulletins, diplômes).
-- `kit.html` : la source du kit PDF.
+- `Givreville-a-imprimer-8-pages.pdf` : la version courte, suffisante pour jouer
+  (aide-mémoire du Maire, 8 fiches secrètes 2 par page, cartes d'indices,
+  chevalets et cartes bonus). Source : `imprimer.html`.
+- `Givreville-version-complete-24-pages.pdf` : le guide complet, à lire à l'écran
+  (plus carnets d'enquête, bulletins et diplômes en option). Source : `kit.html`.
 - `data.js` : tout le contenu du jeu (textes, rôles, indices, énigmes).
 - `dessin.js` : le dessin du village, partagé par l'appli et le kit.

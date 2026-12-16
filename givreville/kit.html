@@ -120,13 +120,14 @@ const printList = [
   ['24', 'Diplômes de détective', '4 copies']
 ];
 let html = page(`<div class="cover" style="display:grid;gap:5mm">
-  <p class="kicker">Kit du Maire à imprimer</p><h1>${fr(D.titre)}</h1>
+  <p class="kicker">Kit du Maire, version complète</p><h1>${fr(D.titre)}</h1>
   <p style="font-size:14pt">${fr(D.sousTitre)} : un village d’hiver, une étoile volée, deux maisons de Farfadets cachés parmi les élèves.</p>
   <div class="facts"><span>24 élèves</span><span>8 maisons de 3</span><span>environ 1 heure</span><span>dès 9 ans</span></div>
   <div class="art">${W.village({ night: false, star: true, fit: 'xMidYMax slice' })}</div></div>
-  <div class="cols"><div class="box"><h3>Ce qu’il faut imprimer</h3><table><thead><tr><th style="width:15mm">Pages</th><th>Quoi</th><th style="width:27mm">Combien</th></tr></thead><tbody>
+  <div class="cols"><div class="box"><h3>Le contenu de cette version</h3><table><thead><tr><th style="width:15mm">Pages</th><th>Quoi</th><th style="width:27mm">Combien</th></tr></thead><tbody>
   ${printList.map(r => `<tr><td class="n">${r[0]}</td><td>${fr(r[1])}</td><td>${fr(r[2])}</td></tr>`).join('')}</tbody></table></div>
   <div class="box"><h3>Le matériel en plus</h3><ul><li>8 ardoises et 8 feutres (un par maison)</li><li>24 petites enveloppes, ou simplement des cartes pliées</li><li>Ciseaux, et un peu de scotch pour les chevalets</li><li>L’ordinateur relié au vidéoprojecteur, avec l’appli Givreville</li></ul>
+  <p style="margin-top:2mm"><b>Pour imprimer moins :</b> la version courte (8 pages) suffit pour jouer. Ce guide complet peut se lire à l’écran.</p>
   ${APP ? `<p style="margin-top:2mm"><b>L’appli :</b> <span style="word-break:break-all">${esc(APP)}</span></p>` : ''}</div></div>`, 'cover', 'Kit du Maire');
 
 /* ---------- 2. guide : préparer ---------- */

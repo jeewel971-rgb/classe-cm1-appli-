@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Givreville, version courte</title>
+<meta name="claude:search" content="Version courte à imprimer d’une enquête à rôles cachés pour une classe : aide-mémoire du maître du jeu, fiches secrètes des huit maisons, cartes d’indices et chevalets, en huit pages A4. Proche d’une murder party pour enfants dans un village enneigé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;min-width:0}
+html{background:#d9e3ec}
+body{margin:0;font:9.6pt/1.36 Nunito,system-ui,sans-serif;color:#13233f;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0;font-weight:800}
+p{margin:0}
+ul{margin:0;padding-left:4.5mm}li{margin:.4mm 0}
+.page{width:210mm;height:297mm;padding:10mm 12mm 12mm;background:#fff;margin:0 auto 8mm;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:3mm;break-after:page}
+@media print{html{background:#fff}.page{margin:0}}
+.foot{position:absolute;left:12mm;right:12mm;bottom:5mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#6a7c96}
+.k{font-weight:800;color:#4a5d7a;font-size:8.5pt}
+.box{background:#e4f3fd;border-radius:3mm;padding:2.6mm 3.6mm}
+.box h3{font-size:11.5pt;margin-bottom:1mm}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3mm}
+.secret{background:#13233f;color:#fff;border-radius:2.5mm;padding:1.5mm 3.5mm;font-weight:800}
+.n{font-family:'Baloo 2';font-weight:800;white-space:nowrap}
+.sw{display:inline-block;width:2.8mm;height:2.8mm;border-radius:.7mm;vertical-align:-.3mm;margin-right:1mm;border:.2mm solid #0004}
+.lbl{display:block;font-weight:800;font-size:8pt;color:#4a5d7a;margin-bottom:.4mm}
+.top{display:flex;justify-content:space-between;align-items:end;gap:6mm}
+.top>p{font-size:8.5pt;color:#4a5d7a;text-align:right;max-width:110mm}
+/* fiches : 2 par page */
+.fiche{flex:1;display:flex;flex-direction:column;gap:2.4mm;padding:4mm 0;font-size:10.2pt}
+.fiche+.fiche{border-top:.4mm dashed #8195ad}
+.fh{display:grid;grid-template-columns:17mm minmax(0,1fr) auto;gap:4mm;align-items:center}
+.fh .num{width:17mm;height:17mm;border-radius:50%;border:1.2mm solid #13233f;display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;font-size:24pt}
+.fh h2{font-size:20pt}
+.chips{display:flex;flex-wrap:wrap;gap:1.5mm;margin-top:1mm}.chips span{background:#e4f3fd;border-radius:99px;padding:.4mm 2.6mm;font-weight:800;font-size:8.5pt}
+.role{border:.6mm solid #13233f;border-radius:3mm;padding:2.4mm 3.4mm}
+.role h3{font-size:13pt;margin-bottom:.8mm}
+.fc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3mm;align-items:start}
+.fc>div{display:grid;gap:2.4mm}
+/* cartes d'indices : 3 colonnes (jours) x 4 lignes (maisons) */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:62mm;border:.3mm dashed #9fb3c8}
+.card{border:.3mm dashed #9fb3c8;display:grid;grid-template-rows:auto 1fr;font-size:10.4pt}
+.card .lab{display:flex;justify-content:space-between;align-items:center;padding:1.6mm 3mm;background:#e4f3fd;font-weight:800;font-size:8.5pt}
+.card .lab b{font-family:'Baloo 2';font-size:12pt}
+.card .txt{padding:2.4mm 3mm;line-height:1.32}
+/* mini-chevalets + bonus */
+.tents{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:48mm;border:.3mm dashed #9fb3c8}
+.tent{border:.3mm dashed #9fb3c8;display:grid;grid-template-rows:1fr 1fr}
+.face{display:grid;grid-template-columns:19mm minmax(0,1fr);gap:3mm;align-items:center;padding:1.5mm 4mm}
+.face.up{transform:rotate(180deg);border-bottom:.3mm dashed #9fb3c8}
+.face .num{width:18mm;height:18mm;border-radius:50%;border:1.3mm solid #13233f;display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;font-size:28pt;line-height:1}
+.face h3{font-size:14pt}
+.face p{font-size:8pt;font-weight:800}
+.bon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:.3mm dashed #9fb3c8}
+.bon>div{border:.3mm dashed #9fb3c8;padding:2.4mm 3mm;display:grid;gap:1mm;align-content:start;font-size:8.6pt}
+.bon .L{font-family:'Baloo 2';font-weight:800;font-size:18pt;line-height:1}
+</style>
+</head>
+<body>
+<div id="kit"></div>
+<script src="data.js"></script>
+<script>
+{
+const D = window.GV;
+const APP = window.GV_APP_URL || '';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr = s => esc(s).replace(/ ([?!:;»])/g, '\u202f$1').replace(/« /g, '«\u202f');
+const M = n => D.maisons[n - 1];
+const short = m => m.nom.replace('L’Atelier de jouets', 'L’Atelier');
+let pg = 0;
+const page = (body, foot) => `<section class="page">${body}<div class="foot"><span>${fr(D.titre)} · version courte · ${fr(foot)}</span><span>page ${++pg} sur 8</span></div></section>`;
+const col = c => `<span class="sw" style="background:${D.couleurs[c]}"></span>écharpe ${c}`;
+const chips = m => `<span>Quartier ${m.quartier}</span><span>${fr(m.animal)} ${fr(m.nomAnimal)}</span><span>${col(m.echarpe)}</span>`;
+
+/* ---------- page 1 : aide-mémoire du Maire ---------- */
+let h = page(`<div class="top"><div><p class="k">${fr(D.titre)}</p><h1 style="font-size:24pt">L’aide-mémoire du Maire</h1></div><span class="secret">À garder secret !</span></div>
+<div class="cols">
+ <div class="box"><h3>La veille (20 min)</h3><ul>
+  <li><b>Fiches</b> (pages 2 à 5) : coupez chaque page en deux. Une fiche par maison.</li>
+  <li><b>Indices</b> (pages 6 et 7) : découpez d’abord les 3 colonnes, une par jour, puis les cartes. Faites 3 paquets (jours 1, 2, 3) triés de la maison 1 à 8. On les distribue face cachée.</li>
+  <li><b>Chevalets et cartes bonus</b> (page 8) : découpez, pliez chaque chevalet en deux pour qu’il tienne debout.</li>
+  <li>Formez 8 maisons de 3 élèves. Les Farfadets (<b>n°4</b> et <b>n°6</b>) : des élèves qui savent garder un secret.</li>
+  <li>Matériel : 8 ardoises et feutres, du brouillon pour les notes.</li></ul>
+  ${APP ? `<p style="margin-top:1mm"><b>L’appli :</b> <span style="word-break:break-all">${esc(APP)}</span></p>` : ''}</div>
+ <div class="box"><h3>La solution</h3>
+  <p><b>Farfadets :</b> n°4 La Poste (Timbré) et n°6 L’Atelier de jouets (Bricole).<br><b>Chouette des Neiges :</b> n°2 La Bibliothèque. <b>Gardien du Feu :</b> n°3 La Forge.<br><b>Villageois :</b> n°1, 5, 7 et 8.</p>
+  <p style="margin-top:1mm"><b>Cachette :</b> à la Poste, dans un colis « Ne pas ouvrir avant le printemps ».</p>
+  <p style="margin-top:1mm"><b>Les indices du tableau :</b> chat gris (n°6 ou n°8) ; laine rouge (n°3 ou n°4) ; tous repartis vers le Nord. Seules la n°4 et la n°6 expliquent les trois.</p>
+  <p style="margin-top:1mm"><b>Fausses pistes :</b> les Camomille (n°8) étaient dehors pour cueillir des roses des neiges ; les Marteau (n°3) ont des écharpes rouges et ont perdu la clé de la mairie ; les Grimoire (n°2) cachent le plan du beffroi.</p></div>
+</div>
+<div class="cols">
+ <div style="display:grid;gap:3mm;align-content:start"><div class="box"><h3>La nuit (2 min)</h3>
+  <p>L’appli affiche, étape par étape, le texte à lire. Ordre des réveils : <b>Gardien du Feu</b> (protège une maison), <b>Chouette des Neiges</b> (désigne une maison), <b>Farfadets</b> (gèlent une maison).</p>
+  <p style="margin-top:1mm">Chouette : pouce en bas <b>uniquement</b> pour la n°4 et la n°6. Les Farfadets démasqués ne se réveillent plus.</p></div>
+ <div class="box"><h3>Le jour (13 min)</h3>
+  <p>${D.phases.map((p, i) => `<b>${i + 1}.</b> ${fr(p.titre)}${p.duree ? ` (${p.duree / 60} min)` : ''}`).join(' · ')}. L’appli affiche les consignes et le minuteur de chaque étape.</p></div></div>
+ <div style="display:grid;gap:3mm;align-content:start">
+ <div class="box"><h3>Les règles à retenir</h3><ul>
+  <li><b>Gel :</b> statue de glace pendant le Conseil (pas un mot, mais elle vote). Maison protégée par le Gardien : personne n’est gelé.</li>
+  <li><b>Vote :</b> numéro sur l’ardoise. Égalité : on revote entre ex aequo, sinon personne.</li>
+  <li><b>Révélation :</b> touchez la maison la plus votée dans l’appli.</li>
+  <li><b>Démasqués :</b> ils continuent à jouer et peuvent encore mentir.</li></ul></div></div>
+</div>
+<div class="cols">
+ <div class="box"><h3>La fin : le Grand Conseil (10 min)</h3><ul>
+  <li>Après le jour 3, ou dès que les deux Farfadets sont démasqués.</li>
+  <li>Sur une feuille, chaque maison écrit : les 2 maisons Farfadets, la cachette de l’Étoile (4 choix projetés), et pourquoi.</li>
+  <li>Si un Farfadet est encore caché, la maison la plus accusée retourne sa carte. Puis « Découvrir la vérité » dans l’appli.</li>
+  <li>Flocons : +1 par Farfadet trouvé, +1 pour la cachette. 3 flocons : Détectives d’or !</li></ul></div>
+ <div class="box"><h3>Animer au tableau</h3><ul>
+  <li><b>Énigmes</b> (menu de l’appli, réponse comprise) : la 1re maison qui trouve reçoit en secret une carte bonus (page 8).</li>
+  <li><b>Coups de pouce</b> : à projeter si la classe tourne en rond.</li>
+  <li>Un seul messager par maison se déplace pendant l’enquête ; on change chaque jour.</li>
+  <li>Flèche droite ou télécommande : étape suivante. Espace : minuteur.</li></ul>
+  <p style="margin-top:1mm;color:#4a5d7a">Le guide complet (24 pages) se lit à l’écran : rien d’autre à imprimer.</p></div>
+</div>`, 'aide-mémoire du Maire');
+
+/* ---------- pages 2 à 5 : fiches, 2 par page ---------- */
+const fiche = m => {
+  const R = D.roles[m.role], f = m.role === 'farfadet', c = f ? M(m.complice) : null;
+  const note = f ? 'C’est un mensonge : défendez-le avec aplomb !' : m.alibiVrai ? 'C’est la vérité.' : 'Attention : c’est faux ! Lisez votre secret.';
+  const right = f
+    ? `<div class="box"><span class="lbl">Ce qui s’est vraiment passé cette nuit</span>${fr(m.verite)}</div>
+       <div class="box"><span class="lbl">Vos complices et la cachette</span>Maison n°${c.n}, ${fr(c.nom)} (famille ${fr(c.famille)}). L’Étoile est à la Poste, dans un colis « Ne pas ouvrir avant le printemps ». Chut !</div>`
+    : `<div class="box"><span class="lbl">Votre petit secret</span>${fr(m.secret)}</div>`;
+  return `<div class="fiche"><div class="fh"><div class="num">${m.n}</div><div><h2>${fr(m.nom)}</h2><div class="chips"><span>Famille ${fr(m.famille)}, ${fr(m.metier.toLowerCase())}</span>${chips(m)}</div></div><span class="k" style="text-align:right">Fiche secrète :<br>ne la montrez à personne !</span></div>
+  <div class="fc"><div>
+   <div class="role"><span class="lbl">Votre rôle secret</span><h3>${fr(f ? 'Vous êtes des ' + R.nom + ' !' : R.nom)}</h3><p>${fr(R.pouvoir)}</p><p style="margin-top:.8mm"><b>Votre but :</b> ${fr(R.but)}${f ? ' Le jour, vous avez le droit de mentir.' : ''}</p></div>
+   <div class="box"><span class="lbl">Votre personnage</span>${fr(m.perso)}</div>
+   <div class="box"><span class="lbl">Si on vous demande ce que vous faisiez à minuit</span>« ${fr(m.alibi)} » <b>${fr(note)}</b></div>
+  </div><div>${right}
+   <p style="color:#4a5d7a">Chaque jour, le Maire vous donne une carte d’indice que vous êtes seuls à connaître. À vous de choisir si vous la partagez… ou pas ! Notez tout sur votre brouillon.</p></div></div></div>`;
+};
+for (let i = 1; i <= 8; i += 2) h += page(fiche(M(i)) + fiche(M(i + 1)), `fiches ${i} et ${i + 1}`);
+
+/* ---------- pages 6 et 7 : cartes d'indices ---------- */
+[[1, 2, 3, 4], [5, 6, 7, 8]].forEach((grp, k) => {
+  h += page(`<div class="top"><div><p class="k">Cartes d’indices</p><h2 style="font-size:18pt">Maisons ${grp[0]} à ${grp[3]}</h2></div><p>Découpez les 3 colonnes (une par jour), puis les cartes. Un paquet par jour, trié de la maison 1 à 8, distribué face cachée après l’indice du tableau.</p></div>
+  <div class="cards">${grp.map(n => [0, 1, 2].map(j => `<div class="card"><div class="lab"><span>Jour ${j + 1}</span><b>Maison n°${n}</b><span>${fr(short(M(n)))}</span></div><div class="txt">${fr(M(n).env[j])}</div></div>`).join('')).join('')}</div>`, `indices, maisons ${grp[0]} à ${grp[3]}`);
+});
+
+/* ---------- page 8 : chevalets + cartes bonus ---------- */
+const face = (m, up) => `<div class="face${up ? ' up' : ''}"><div class="num" style="border-color:${D.couleurs[m.echarpe]}">${m.n}</div><div><h3>${fr(m.nom)}</h3><p>Quartier ${m.quartier} · ${fr(m.animal)} · ${col(m.echarpe)}</p></div></div>`;
+h += page(`<div class="top"><div><p class="k">Chevalets des maisons</p><h2 style="font-size:18pt">À poser sur chaque îlot</h2></div><p>Découpez chaque chevalet et pliez-le en deux sur les pointillés : il tient debout et se lit des deux côtés.</p></div>
+  <div class="tents">${D.maisons.map(m => `<div class="tent">${face(m, true)}${face(m, false)}</div>`).join('')}</div>
+  <div class="top" style="margin-top:1mm"><div><p class="k">Cartes bonus</p><h2 style="font-size:14pt">Pour les gagnants des énigmes</h2></div><p>À découper. Remettez-en une, en secret, à la maison qui trouve l’énigme en premier.</p></div>
+  <div class="bon">${D.bonus.map(b => `<div><span class="L">${b.lettre}</span><b>${fr(b.titre)}</b><span>${fr(b.texte)}</span></div>`).join('')}</div>`, 'chevalets et cartes bonus');
+
+document.getElementById('kit').innerHTML = h;
+}
+</script>
+</body>
+</html>
