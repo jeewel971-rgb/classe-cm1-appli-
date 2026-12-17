@@ -13,5 +13,7 @@ Farfadets se cachent parmi les élèves. Personne n'est éliminé.
   chevalets et cartes bonus). Source : `imprimer.html`.
 - `Givreville-version-complete-24-pages.pdf` : le guide complet, à lire à l'écran
   (plus carnets d'enquête, bulletins et diplômes en option). Source : `kit.html`.
+- `Givreville-appli-hors-ligne.html` : la même appli en un seul fichier, sans connexion
+  (à ouvrir depuis une clé USB si le réseau de l'école bloque le lien).
 - `data.js` : tout le contenu du jeu (textes, rôles, indices, énigmes).
 - `dessin.js` : le dessin du village, partagé par l'appli et le kit.
