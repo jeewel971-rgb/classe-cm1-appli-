@@ -159,6 +159,7 @@ td.n{font-family:'Baloo 2';font-weight:800;font-size:1.4em}
   <button class="brand" data-act="home" aria-label="Retour à l’accueil">Givreville</button>
   <div class="where" id="where"></div>
   <nav class="menu" aria-label="Outils du Maire">
+    <button class="btn" data-act="fs" id="fsb">Plein écran</button>
     <button class="btn" data-act="modal" data-arg="histoire">Histoire</button>
     <button class="btn" data-act="modal" data-arg="regles">Règles</button>
     <button class="btn" data-act="modal" data-arg="registre">Registre</button>
@@ -368,10 +369,31 @@ function openModal(kind, arg) {
   else if (kind === 'enig') { const e = D.enigmes[arg]; h = `<h2 id="mt">${fr(e.titre)}</h2><p class="big">${fr(e.q)}</p><div id="ans"><button class="btn main" data-act="enig-ans" data-arg="${arg}">Voir la réponse</button></div><div class="row"><button class="btn sm" data-act="modal" data-arg="enigmes">Autres énigmes</button></div>`; }
   else if (kind === 'coups') h = `<h2 id="mt">Les coups de pouce</h2><div class="list">${D.coups.map((c, i) => `<button class="btn" data-act="coup" data-arg="${i}">Coup de pouce ${i + 1}</button>`).join('')}</div>`;
   else if (kind === 'coup') h = `<h2 id="mt">Coup de pouce du Maire</h2><p class="big">${fr(D.coups[arg])}</p><div class="row"><button class="btn sm" data-act="modal" data-arg="coups">Autres coups de pouce</button></div>`;
+  else if (kind === 'fs') h = `<h2 id="mt">Le plein écran est bloqué dans cette fenêtre</h2>
+    <p class="big" style="font-weight:700">Appuie sur la touche F11 (sur Mac : Ctrl + Cmd + F) pour mettre tout le navigateur en plein écran.</p>
+    <p>Pour un plein écran sans rien autour, ouvre le fichier « Givreville-appli-hors-ligne.html » dans Chrome ou Firefox, puis clique sur « Plein écran ». Il reprend la partie depuis le début : fais-le avant de commencer.</p>
+    <div class="row"><button class="btn main" data-act="close">D’accord</button></div>`;
   else if (kind === 'reset') h = `<h2 id="mt">Recommencer une partie ?</h2><p>La partie en cours (jour, votes, indices révélés) sera effacée.</p><div class="row"><button class="btn main" data-act="reset-yes">Oui, tout recommencer</button><button class="btn" data-act="close">Non, continuer</button></div>`;
   mb.innerHTML = h; modal.hidden = false; modal.querySelector('.x').focus();
 }
 function closeModal() { modal.hidden = true; mb.innerHTML = ''; }
+
+/* ---------- plein écran ---------- */
+const fsOn = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+function toggleFs() {
+  const d = document, el = d.documentElement;
+  const fail = () => openModal('fs');
+  try {
+    if (fsOn()) { const x = d.exitFullscreen || d.webkitExitFullscreen; const r = x && x.call(d); if (r && r.catch) r.catch(() => {}); return; }
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!req || d.fullscreenEnabled === false) return fail();
+    const r = req.call(el);
+    if (r && r.catch) r.catch(fail);
+  } catch (e) { fail(); }
+}
+function fsLabel() { const b = document.getElementById('fsb'); if (b) b.textContent = fsOn() ? 'Quitter le plein écran' : 'Plein écran'; }
+document.addEventListener('fullscreenchange', fsLabel);
+document.addEventListener('webkitfullscreenchange', fsLabel);
 
 function reveal(n, where) {
   const m = M(n), tok = ++revealTok;
@@ -419,6 +441,7 @@ function nextPhase() {
 function act(a, arg) {
   const n = arg == null ? null : Number(arg);
   switch (a) {
+    case 'fs': return toggleFs();
     case 'home': if (S.v !== 'accueil') S.last = S.v; return go('accueil');
     case 'resume': S.v = S.last || 'accueil'; S.last = null; save(); render(); return;
     case 'vote-undo': { const v = S.votes[S.jour]; delete S.votes[S.jour]; if (v && !Object.values(S.votes).includes(v) && S.cv !== v) delete S.etats[v]; break; }
@@ -462,6 +485,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !modal.hidden) { revealTok++; closeModal(); render(); return; }
+  if ((e.key === 'f' || e.key === 'F') && modal.hidden && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { toggleFs(); return; }
   if (!modal.hidden || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   const fwd = e.key === 'ArrowRight' || e.key === 'PageDown', back = e.key === 'ArrowLeft' || e.key === 'PageUp';
   if (e.key === ' ' && e.target.tagName !== 'BUTTON' && document.getElementById('tm')) { e.preventDefault(); return act('t-toggle'); }
